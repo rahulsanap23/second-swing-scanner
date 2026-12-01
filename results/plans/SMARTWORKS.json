@@ -1,0 +1,14 @@
+{
+ "symbol": "SMARTWORKS",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-01",
+ "entry": 490.07,
+ "stop": 416.56,
+ "target": 511.69,
+ "risk_per_share": 73.51,
+ "risk_pct": 15.0,
+ "reward_risk": 0.29,
+ "max_hold_days": 5,
+ "stop_rule": "price:416.56",
+ "qty": 34
+}

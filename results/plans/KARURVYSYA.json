@@ -1,14 +1,14 @@
 {
  "symbol": "KARURVYSYA",
  "setup": "second-scanner dip",
- "asof": "2026-11-30",
- "entry": 334.46,
- "stop": 284.29,
- "target": 372.18,
- "risk_per_share": 50.17,
+ "asof": "2026-12-01",
+ "entry": 336.94,
+ "stop": 286.4,
+ "target": 368.84,
+ "risk_per_share": 50.54,
  "risk_pct": 15.0,
- "reward_risk": 0.75,
+ "reward_risk": 0.63,
  "max_hold_days": 5,
- "stop_rule": "price:284.29",
+ "stop_rule": "price:286.40",
  "qty": 49
 }

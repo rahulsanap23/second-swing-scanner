@@ -1,0 +1,14 @@
+{
+ "symbol": "AAREYDRUGS",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-01",
+ "entry": 102.51,
+ "stop": 87.14,
+ "target": 111.37,
+ "risk_per_share": 15.37,
+ "risk_pct": 14.99,
+ "reward_risk": 0.58,
+ "max_hold_days": 5,
+ "stop_rule": "price:87.14",
+ "qty": 162
+}
