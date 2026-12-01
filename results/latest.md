@@ -1,168 +1,141 @@
-# Swing shortlist: data as of 2026-11-27
+# Swing shortlist: data as of 2026-11-30
 
-Data status: fresh. Run at 2026-11-27T20:06+05:30.
+Data status: fresh. Run at 2026-12-01T09:22+05:30.
 
 **Regime: GREEN** (Nifty 500 above 200-day SMA: True; 10 EMA above 20 EMA: True)
-Nifty 50 25607.2 (50-day 23697.53, 200-day 23999.37); Nifty 500 23949.35 (200-day 22811.77)
-Breadth: 37.3% above 50-day, 37.2% above 200-day, net new highs -1 (10-day avg -0.9): **breadth WEAK**
-Top sectors (50-day RS vs Nifty): Realty +6.3, PSU Bank +5.0, Private Bank +3.2
-Funnel: {'equities_with_1y_history': 2035, 'tradable': 1063, 'trend_template': 227, 'rs_70_plus': 221, 'actionable_setups': 116}
+Nifty 50 26150.55 (50-day 23756.19, 200-day 24001.91); Nifty 500 24389.8 (200-day 22816.66)
+Breadth: 40.1% above 50-day, 38.7% above 200-day, net new highs 28 (10-day avg -2.1): **breadth WEAK**
+Top sectors (50-day RS vs Nifty): Realty +6.4, PSU Bank +4.6, Private Bank +3.4
+Funnel: {'equities_with_1y_history': 2042, 'tradable': 1070, 'trend_template': 237, 'rs_70_plus': 230, 'actionable_setups': 92}
 
 ## Best 3 (one-week plan)
 
-Breadth WEAK (37.3% of stocks above their 50-day average, net new highs 10-day avg -0.9): 3 picks, buy limits 1.25 x ATR below the close (deeper dips only).
+Breadth WEAK (40.1% of stocks above their 50-day average, net new highs 10-day avg -2.1): 3 picks, buy limits 1.25 x ATR below the close (deeper dips only).
 
 | # | Stock | Price now | Buy at | Sell at | Stop loss | Sell by | Shares | Invest (Rs) | Profit vs last year | Results date |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | VRLLOG (VRL Logistics Limited) | 314.75 | 294.43 (-6.5%) | 326.71 (+11.0%) | 250.27 (-15.0%) | 2026-12-07 | 56 | 16,488 | +106% (Sep 2026) | not announced |
-| 2 | KTKBANK (The Karnataka Bank Limited) | 335.25 | 319.92 (-4.6%) | 341.47 (+6.7%) | 271.94 (-15.0%) | 2026-12-07 | 52 | 16,636 | +37% (Sep 2026) | not announced |
-| 3 | BOROLTD (Borosil Limited) | 310.90 | 294.79 (-5.2%) | 317.83 (+7.8%) | 250.57 (-15.0%) | 2026-12-07 | 56 | 16,508 | +39% (Sep 2026) | not announced |
+| 1 | VRLLOG (VRL Logistics Limited) | 314.50 | 295.58 (-6.0%) | 324.49 (+9.8%) | 251.25 (-15.0%) | 2026-12-08 | 56 | 16,553 | +106% (Sep 2026) | not announced |
+| 2 | BOROLTD (Borosil Limited) | 305.25 | 288.55 (-5.5%) | 315.55 (+9.4%) | 245.27 (-15.0%) | 2026-12-08 | 57 | 16,448 | +39% (Sep 2026) | not announced |
+| 3 | ADANIPORTS (Adani Ports and Special Economic Zone Limited) | 1854.00 | 1799.52 (-2.9%) | 1896.58 (+5.4%) | 1529.59 (-15.0%) | 2026-12-08 | 9 | 16,196 | +64% (Sep 2026) | not announced |
 
 Buy at = limit buy price for the next trading day (% vs price now); cancel it if it doesn't fill. Sell at = the stock's 10-day average (% vs your buy price): once the stock CLOSES above it, sell at the next morning's open; the level moves a little each day. Stop loss = sell if it falls here (% vs your buy price; place it as a GTT, which stays active, not a day SL order). Sell by = if still held, sell at that day's 9:15 open.
 Rules version 2026-11-27.
 
-Skipped: ROLEXRINGS (already holding (bought 2026-11-20)), WESTLIFE (already holding (bought 2026-11-27)), SAREGAMA (already holding (bought 2026-11-26)), ACMESOLAR (READY not picked (setting: dips only)), ANANDRATHI (READY not picked (setting: dips only)), RAYMOND (PULLBACK not picked (setting: dips only)), CCAVENUE (PULLBACK not picked (setting: dips only)), RUBICON (PULLBACK not picked (setting: dips only)), MBAPL (PULLBACK not picked (setting: dips only)), SANSERA (PULLBACK not picked (setting: dips only)), CPPLUS (PULLBACK not picked (setting: dips only)), AVADHSUGAR (PULLBACK not picked (setting: dips only)), SAMBHV (PULLBACK not picked (setting: dips only)), UTTAMSUGAR (PULLBACK not picked (setting: dips only)), THELEELA (PULLBACK not picked (setting: dips only)), NITINSPIN (PULLBACK not picked (setting: dips only)), PVRINOX (PULLBACK not picked (setting: dips only)), AETHER (PULLBACK not picked (setting: dips only))
+Skipped: SAREGAMA (already holding (bought 2026-11-26)), TIPSMUSIC (already holding (bought 2026-11-26)), THELEELA (BREAKOUT not picked (setting: dips only)), GLAND (BREAKOUT not picked (setting: dips only)), PARAS (BREAKOUT not picked (setting: dips only)), ANTHEM (BREAKOUT not picked (setting: dips only)), BOSCHLTD (BREAKOUT not picked (setting: dips only)), PHOENIXLTD (BREAKOUT not picked (setting: dips only)), FEDERALBNK (BREAKOUT not picked (setting: dips only)), ICICIBANK (BREAKOUT not picked (setting: dips only)), FINEORG (BREAKOUT not picked (setting: dips only)), GLAXO (BREAKOUT not picked (setting: dips only)), SBC (READY not picked (setting: dips only)), ANANDRATHI (READY not picked (setting: dips only)), RAYMOND (PULLBACK not picked (setting: dips only)), CCAVENUE (PULLBACK not picked (setting: dips only)), RPEL (PULLBACK not picked (setting: dips only))
 
-Reserve (next in line): POONAWALLA (DIP), ADANIPORTS (DIP), SONACOMS (DIP), ENTERO (DIP), ORIENTHOT (DIP), TANLA (DIP), PETRONET (DIP)
+Reserve (next in line): KARURVYSYA (DIP), CEMPRO (DIP), SATIN (DIP), CUB (DIP), TANLA (DIP), MEDANTA (DIP), KRBL (DIP)
 
 ## Setups
 
 | Symbol | Setup | RS | Close | Entry | Stop | Risk % | Qty | Amount | Target 1 | Trail |
 |---|---|---|---|---|---|---|---|---|---|---|
-| ROLEXRINGS | DIP | 91 | 188.90 | 178.41 | 151.65 | 15.0 | 93 | 16,592 | 195.42 | exit: close > 10 EMA |
-| VRLLOG | DIP | 82 | 314.75 | 294.43 | 250.27 | 15.0 | 56 | 16,488 | 326.71 | exit: close > 10 EMA |
-| WESTLIFE | DIP | 82 | 612.30 | 578.35 | 491.60 | 15.0 | 28 | 16,194 | 644.50 | exit: close > 10 EMA |
-| SAREGAMA | DIP | 95 | 618.35 | 589.85 | 501.37 | 15.0 | 28 | 16,516 | 637.90 | exit: close > 10 EMA |
-| KTKBANK | DIP | 91 | 335.25 | 319.92 | 271.94 | 15.0 | 52 | 16,636 | 341.47 | exit: close > 10 EMA |
-| BOROLTD | DIP | 85 | 310.90 | 294.79 | 250.57 | 15.0 | 56 | 16,508 | 317.83 | exit: close > 10 EMA |
-| POONAWALLA | DIP | 76 | 494.90 | 474.60 | 403.41 | 15.0 | 35 | 16,611 | 500.65 | exit: close > 10 EMA |
-| ADANIPORTS | DIP | 82 | 1880.00 | 1829.63 | 1555.19 | 15.0 | 9 | 16,467 | 1906.04 | exit: close > 10 EMA |
-| SONACOMS | DIP | 94 | 879.00 | 851.29 | 723.59 | 15.0 | 19 | 16,174 | 889.74 | exit: close > 10 EMA |
-| ENTERO | DIP | 94 | 1823.40 | 1701.61 | 1446.36 | 15.0 | 9 | 15,314 | 1886.14 | exit: close > 10 EMA |
-| ORIENTHOT | DIP | 95 | 174.88 | 168.00 | 142.80 | 15.0 | 99 | 16,632 | 176.41 | exit: close > 10 EMA |
-| TANLA | DIP | 84 | 617.05 | 575.83 | 489.46 | 15.0 | 28 | 16,123 | 656.64 | exit: close > 10 EMA |
-| PETRONET | DIP | 80 | 322.35 | 314.13 | 267.01 | 15.0 | 53 | 16,649 | 324.83 | exit: close > 10 EMA |
-| HONASA | DIP | 93 | 512.55 | 489.05 | 415.69 | 15.0 | 34 | 16,628 | 518.39 | exit: close > 10 EMA |
-| MOTHERSON | DIP | 82 | 161.50 | 155.03 | 131.77 | 15.0 | 107 | 16,588 | 163.84 | exit: close > 10 EMA |
-| CUB | DIP | 78 | 233.10 | 221.94 | 188.65 | 15.0 | 75 | 16,645 | 236.89 | exit: close > 10 EMA |
-| NYKAA | DIP | 85 | 350.65 | 339.87 | 288.89 | 15.0 | 49 | 16,654 | 355.66 | exit: close > 10 EMA |
-| PHOENIXLTD | DIP | 87 | 2229.70 | 2137.32 | 1816.73 | 15.0 | 7 | 14,961 | 2239.38 | exit: close > 10 EMA |
-| REGAAL | DIP | 82 | 95.25 | 88.32 | 75.07 | 15.0 | 188 | 16,605 | 96.43 | exit: close > 10 EMA |
-| DCBBANK | DIP | 81 | 223.66 | 211.33 | 179.63 | 15.0 | 78 | 16,484 | 228.25 | exit: close > 10 EMA |
-| INDHOTEL | DIP | 89 | 884.80 | 856.18 | 727.76 | 15.0 | 19 | 16,267 | 889.30 | exit: close > 10 EMA |
-| TI | DIP | 76 | 536.85 | 510.78 | 434.16 | 15.0 | 32 | 16,345 | 536.39 | exit: close > 10 EMA |
-| LALPATHLAB | DIP | 84 | 1983.30 | 1912.74 | 1625.83 | 15.0 | 8 | 15,302 | 2002.56 | exit: close > 10 EMA |
-| ASAHIINDIA | DIP | 86 | 1158.20 | 1113.60 | 946.56 | 15.0 | 14 | 15,590 | 1153.90 | exit: close > 10 EMA |
-| YATHARTH | DIP | 90 | 1076.85 | 1032.39 | 877.53 | 15.0 | 16 | 16,518 | 1074.19 | exit: close > 10 EMA |
-| GAIL | DIP | 74 | 185.00 | 180.64 | 153.54 | 15.0 | 92 | 16,619 | 187.11 | exit: close > 10 EMA |
-| MEDANTA | DIP | 81 | 1473.70 | 1424.18 | 1210.55 | 15.0 | 11 | 15,666 | 1471.94 | exit: close > 10 EMA |
-| NILKAMAL | DIP | 86 | 1953.30 | 1848.13 | 1570.91 | 15.0 | 9 | 16,633 | 2041.42 | exit: close > 10 EMA |
-| PNBHOUSING | DIP | 81 | 1162.00 | 1119.72 | 951.76 | 15.0 | 14 | 15,676 | 1157.14 | exit: close > 10 EMA |
-| APLLTD | DIP | 88 | 1013.40 | 971.09 | 825.43 | 15.0 | 17 | 16,509 | 1018.21 | exit: close > 10 EMA |
-| ABCAPITAL | DIP | 79 | 410.30 | 396.60 | 337.11 | 15.0 | 42 | 16,657 | 412.03 | exit: close > 10 EMA |
-| PPLPHARMA | DIP | 87 | 231.00 | 220.25 | 187.21 | 15.0 | 75 | 16,519 | 236.45 | exit: close > 10 EMA |
-| KOTAKBANK | DIP | 86 | 500.00 | 486.94 | 413.90 | 15.0 | 34 | 16,556 | 499.89 | exit: close > 10 EMA |
-| BAJFINANCE | DIP | 73 | 1080.00 | 1041.88 | 885.60 | 15.0 | 15 | 15,628 | 1095.07 | exit: close > 10 EMA |
-| ALEMBICLTD | DIP | 76 | 103.23 | 96.10 | 81.69 | 15.0 | 173 | 16,626 | 106.41 | exit: close > 10 EMA |
-| ASKAUTOLTD | DIP | 87 | 625.55 | 596.88 | 507.35 | 15.0 | 27 | 16,116 | 629.94 | exit: close > 10 EMA |
-| AMANTA | DIP | 95 | 208.66 | 186.14 | 158.22 | 15.0 | 89 | 16,567 | 215.78 | exit: close > 10 EMA |
-| KARURVYSYA | DIP | 85 | 371.10 | 355.89 | 302.50 | 15.0 | 46 | 16,371 | 376.77 | exit: close > 10 EMA |
-| UNOMINDA | DIP | 78 | 1354.00 | 1301.79 | 1106.52 | 15.0 | 12 | 15,621 | 1360.18 | exit: close > 10 EMA |
-| SBC | DIP | 98 | 68.10 | 66.27 | 56.33 | 15.0 | 251 | 16,633 | 68.36 | exit: close > 10 EMA |
-| AUROPHARMA | DIP | 90 | 1791.80 | 1743.25 | 1481.76 | 15.0 | 9 | 15,689 | 1801.51 | exit: close > 10 EMA |
-| ARHAM | DIP | 89 | 208.48 | 195.31 | 166.01 | 15.0 | 85 | 16,601 | 210.73 | exit: close > 10 EMA |
-| VIJAYA | DIP | 90 | 1552.50 | 1470.34 | 1249.79 | 15.0 | 11 | 16,174 | 1541.10 | exit: close > 10 EMA |
-| ETERNAL | DIP | 87 | 363.00 | 351.24 | 298.55 | 15.0 | 47 | 16,508 | 364.93 | exit: close > 10 EMA |
-| CNL | DIP | 96 | 1304.90 | 1208.86 | 1027.53 | 15.0 | 13 | 15,715 | 1347.86 | exit: close > 10 EMA |
-| ALIVUS | DIP | 91 | 1413.00 | 1348.08 | 1145.87 | 15.0 | 12 | 16,177 | 1432.67 | exit: close > 10 EMA |
-| KOPRAN | DIP | 97 | 268.16 | 247.80 | 210.63 | 15.0 | 67 | 16,603 | 271.79 | exit: close > 10 EMA |
-| EMCURE | DIP | 94 | 2308.60 | 2212.24 | 1880.41 | 15.0 | 7 | 15,486 | 2302.31 | exit: close > 10 EMA |
-| RADICO | DIP | 90 | 4646.60 | 4500.98 | 3825.84 | 15.0 | 3 | 13,503 | 4633.14 | exit: close > 10 EMA |
-| MARICO | DIP | 81 | 922.30 | 901.28 | 766.09 | 15.0 | 18 | 16,223 | 917.75 | exit: close > 10 EMA |
-| MINDACORP | DIP | 79 | 711.55 | 681.03 | 578.88 | 15.0 | 24 | 16,345 | 717.38 | exit: close > 10 EMA |
-| ICICIBANK | DIP | 82 | 1593.40 | 1550.35 | 1317.79 | 15.0 | 10 | 15,503 | 1595.89 | exit: close > 10 EMA |
-| ACMESOLAR | READY | 94 | 426.35 | 432.86 | 418.70 | 3.3 | 176 | 76,184 | 468.27 | 20 EMA |
-| ANANDRATHI | READY | 93 | 2412.20 | 2433.46 | 2399.53 | 1.4 | 51 | 124,106 | 2518.28 | 20 EMA |
-| RAYMOND | PULLBACK | 99 | 1278.60 | 1297.59 | 1206.76 | 7.0 | 27 | 35,035 | 1459.68 | 20 EMA |
-| CCAVENUE | PULLBACK | 99 | 119.09 | 121.14 | 112.66 | 7.0 | 294 | 35,616 | 134.77 | 20 EMA |
-| RUBICON | PULLBACK | 98 | 1869.30 | 1883.06 | 1751.24 | 7.0 | 18 | 33,895 | 2107.80 | 20 EMA |
-| MBAPL | PULLBACK | 98 | 198.24 | 199.40 | 191.50 | 4.0 | 316 | 63,010 | 218.72 | 20 EMA |
-| SANSERA | PULLBACK | 98 | 4742.20 | 4770.12 | 4562.80 | 4.3 | 12 | 57,241 | 5279.55 | 20 EMA |
-| CPPLUS | PULLBACK | 98 | 4307.20 | 4327.64 | 4085.60 | 5.6 | 10 | 43,276 | 4766.08 | 20 EMA |
-| AVADHSUGAR | PULLBACK | 98 | 875.30 | 895.59 | 832.90 | 7.0 | 39 | 34,928 | 1014.16 | 10 EMA |
-| SAMBHV | PULLBACK | 96 | 177.30 | 180.25 | 167.63 | 7.0 | 198 | 35,689 | 203.35 | 10 EMA |
-| UTTAMSUGAR | PULLBACK | 96 | 390.65 | 395.59 | 367.90 | 7.0 | 90 | 35,603 | 455.34 | 10 EMA |
-| THELEELA | PULLBACK | 95 | 690.00 | 696.99 | 668.60 | 4.1 | 88 | 61,335 | 764.18 | 20 EMA |
-| NITINSPIN | PULLBACK | 95 | 693.65 | 697.09 | 675.50 | 3.1 | 115 | 80,166 | 765.56 | 20 EMA |
-| PVRINOX | PULLBACK | 95 | 1679.10 | 1695.18 | 1626.00 | 4.1 | 36 | 61,027 | 1853.83 | 20 EMA |
-| AETHER | PULLBACK | 95 | 1761.40 | 1773.54 | 1649.39 | 7.0 | 20 | 35,471 | 1975.18 | 20 EMA |
-| MCX | PULLBACK | 94 | 3900.00 | 3947.68 | 3671.34 | 7.0 | 9 | 35,529 | 4338.55 | 20 EMA |
-| EIMCOELECO | PULLBACK | 94 | 2647.50 | 2715.22 | 2525.15 | 7.0 | 13 | 35,298 | 3055.11 | 10 EMA |
-| GRWRHITECH | PULLBACK | 94 | 7580.00 | 7613.70 | 7325.00 | 3.8 | 8 | 60,910 | 8370.49 | 20 EMA |
-| QPOWER | PULLBACK | 94 | 1496.80 | 1532.76 | 1437.00 | 6.2 | 26 | 39,852 | 1737.10 | 10 EMA |
-| SHYAMMETL | PULLBACK | 93 | 1305.40 | 1318.83 | 1260.30 | 4.4 | 42 | 55,391 | 1439.91 | 20 EMA |
-| PTCIL | PULLBACK | 93 | 25460.00 | 25651.20 | 24130.00 | 5.9 | 1 | 25,651 | 27885.67 | 20 EMA |
-| SOUTHBANK | PULLBACK | 93 | 58.12 | 59.00 | 57.16 | 3.1 | 1358 | 80,119 | 63.66 | 20 EMA |
-| KALYANKJIL | PULLBACK | 93 | 659.50 | 666.83 | 624.00 | 6.4 | 58 | 38,676 | 748.76 | 20 EMA |
-| KAMDHENU | PULLBACK | 93 | 38.37 | 38.67 | 36.11 | 6.6 | 977 | 37,778 | 44.12 | 10 EMA |
-| WOCKPHARMA | PULLBACK | 93 | 2244.40 | 2282.96 | 2123.15 | 7.0 | 15 | 34,244 | 2531.72 | 20 EMA |
-| AAREYDRUGS | PULLBACK | 93 | 112.07 | 114.93 | 106.88 | 7.0 | 310 | 35,628 | 129.17 | 20 EMA |
-| LENSKART | PULLBACK | 92 | 718.35 | 724.85 | 704.66 | 2.8 | 123 | 89,156 | 780.31 | 20 EMA |
-| MMFL | PULLBACK | 92 | 631.65 | 635.27 | 595.25 | 6.3 | 62 | 39,387 | 729.72 | 10 EMA |
-| SATIN | PULLBACK | 92 | 255.72 | 263.42 | 251.75 | 4.4 | 214 | 56,371 | 284.88 | 20 EMA |
-| AVTNPL | PULLBACK | 92 | 100.25 | 103.04 | 95.82 | 7.0 | 346 | 35,650 | 116.35 | 10 EMA |
-| GABRIEL | PULLBACK | 92 | 1546.80 | 1587.17 | 1476.07 | 7.0 | 22 | 34,918 | 1770.69 | 20 EMA |
-| MANAKCOAT | PULLBACK | 92 | 165.68 | 169.84 | 157.95 | 7.0 | 210 | 35,666 | 197.28 | 10 EMA |
-| PARAGMILK | PULLBACK | 92 | 321.63 | 334.67 | 313.13 | 6.4 | 116 | 38,821 | 388.53 | 10 EMA |
-| DYNAMATECH | PULLBACK | 91 | 13877.00 | 14028.00 | 13046.04 | 7.0 | 2 | 28,056 | 15563.95 | 20 EMA |
-| DHANBANK | PULLBACK | 91 | 38.93 | 40.03 | 37.23 | 7.0 | 892 | 35,707 | 46.38 | 10 EMA |
-| NPST | PULLBACK | 90 | 1772.50 | 1826.75 | 1698.87 | 7.0 | 19 | 34,708 | 2031.93 | 20 EMA |
-| SEJALLTD | PULLBACK | 90 | 934.00 | 965.28 | 897.71 | 7.0 | 36 | 34,750 | 1123.81 | 10 EMA |
-| COFORGE | PULLBACK | 89 | 2071.00 | 2095.18 | 1948.52 | 7.0 | 17 | 35,618 | 2285.22 | 20 EMA |
-| SANATHAN | PULLBACK | 89 | 564.35 | 570.99 | 537.90 | 5.8 | 75 | 42,824 | 635.56 | 20 EMA |
-| URBANCO | PULLBACK | 88 | 174.92 | 176.19 | 163.86 | 7.0 | 202 | 35,591 | 196.43 | 20 EMA |
-| IGIL | PULLBACK | 88 | 429.65 | 452.15 | 420.50 | 7.0 | 78 | 35,268 | 499.37 | 20 EMA |
-| NELCAST | PULLBACK | 88 | 147.85 | 150.70 | 142.09 | 5.7 | 290 | 43,703 | 173.73 | 10 EMA |
-| BOSCHLTD | PULLBACK | 87 | 49170.00 | 49418.64 | 48439.35 | 2.0 | 2 | 98,837 | 52218.02 | 20 EMA |
-| FLUOROCHEM | PULLBACK | 87 | 4824.50 | 4848.08 | 4671.98 | 3.6 | 14 | 67,873 | 5315.58 | 20 EMA |
-| GROWW | PULLBACK | 87 | 222.41 | 225.64 | 216.47 | 4.1 | 272 | 61,374 | 245.23 | 20 EMA |
-| RACLGEAR | PULLBACK | 86 | 1649.10 | 1673.24 | 1556.11 | 7.0 | 21 | 35,138 | 1854.95 | 20 EMA |
-| RAYMONDREL | PULLBACK | 86 | 651.60 | 656.31 | 610.37 | 7.0 | 54 | 35,441 | 733.06 | 20 EMA |
-| FEDERALBNK | PULLBACK | 85 | 360.00 | 364.38 | 353.60 | 3.0 | 231 | 84,171 | 387.80 | 20 EMA |
-| NEULANDLAB | PULLBACK | 85 | 21435.00 | 21543.00 | 20546.00 | 4.6 | 2 | 43,086 | 23441.17 | 20 EMA |
-| JYOTICNC | PULLBACK | 85 | 1058.65 | 1085.17 | 1011.15 | 6.8 | 33 | 35,810 | 1203.54 | 20 EMA |
-| GESHIP | PULLBACK | 84 | 1550.60 | 1560.11 | 1516.69 | 2.8 | 57 | 88,926 | 1695.31 | 20 EMA |
-| GRAPHITE | PULLBACK | 84 | 792.00 | 804.56 | 779.55 | 3.1 | 99 | 79,651 | 869.49 | 20 EMA |
-| KPRMILL | PULLBACK | 83 | 1217.30 | 1233.96 | 1164.10 | 5.7 | 35 | 43,189 | 1337.23 | 20 EMA |
-| ARTEMISMED | PULLBACK | 81 | 326.40 | 328.66 | 307.95 | 6.3 | 120 | 39,439 | 361.29 | 20 EMA |
-| WEWORK | PULLBACK | 80 | 695.00 | 702.40 | 653.23 | 7.0 | 50 | 35,120 | 760.92 | 20 EMA |
-| RBLBANK | PULLBACK | 79 | 390.00 | 403.76 | 385.95 | 4.4 | 140 | 56,526 | 433.15 | 20 EMA |
-| ITDC | PULLBACK | 79 | 674.00 | 694.19 | 651.10 | 6.2 | 58 | 40,263 | 762.26 | 20 EMA |
-| METROPOLIS | PULLBACK | 78 | 580.90 | 590.28 | 563.05 | 4.6 | 91 | 53,715 | 638.63 | 20 EMA |
-| HAL | PULLBACK | 78 | 5074.00 | 5158.30 | 4797.22 | 7.0 | 6 | 30,950 | 5488.73 | 20 EMA |
-| LGEINDIA | PULLBACK | 77 | 1770.90 | 1792.58 | 1739.24 | 3.0 | 46 | 82,459 | 1930.05 | 20 EMA |
-| IKIO | PULLBACK | 77 | 190.45 | 193.52 | 184.20 | 4.8 | 268 | 51,862 | 218.83 | 10 EMA |
-| PROTEAN | PULLBACK | 77 | 693.75 | 701.60 | 668.14 | 4.8 | 74 | 51,918 | 796.41 | 10 EMA |
-| HIKAL | PULLBACK | 76 | 230.86 | 235.47 | 218.99 | 7.0 | 151 | 35,556 | 260.19 | 20 EMA |
-| ETHOSLTD | PULLBACK | 70 | 2785.20 | 2815.62 | 2652.50 | 5.8 | 15 | 42,234 | 3082.14 | 20 EMA |
-| MANKIND | BASING | 83 | 2689.40 | - | - | - | - | - | - | - |
+| SAREGAMA | DIP | 94 | 604.40 | 575.09 | 488.82 | 15.0 | 28 | 16,102 | 631.81 | exit: close > 10 EMA |
+| VRLLOG | DIP | 80 | 314.50 | 295.58 | 251.25 | 15.0 | 56 | 16,553 | 324.49 | exit: close > 10 EMA |
+| BOROLTD | DIP | 83 | 305.25 | 288.55 | 245.27 | 15.0 | 57 | 16,448 | 315.55 | exit: close > 10 EMA |
+| ADANIPORTS | DIP | 79 | 1854.00 | 1799.52 | 1529.59 | 15.0 | 9 | 16,196 | 1896.58 | exit: close > 10 EMA |
+| KARURVYSYA | DIP | 80 | 351.50 | 334.46 | 284.29 | 15.0 | 49 | 16,388 | 372.18 | exit: close > 10 EMA |
+| CEMPRO | DIP | 94 | 1321.30 | 1254.22 | 1066.09 | 15.0 | 13 | 16,305 | 1373.74 | exit: close > 10 EMA |
+| SATIN | DIP | 88 | 241.09 | 230.82 | 196.20 | 15.0 | 72 | 16,619 | 252.89 | exit: close > 10 EMA |
+| CUB | DIP | 75 | 230.00 | 218.43 | 185.67 | 15.0 | 76 | 16,601 | 235.64 | exit: close > 10 EMA |
+| TANLA | DIP | 83 | 616.70 | 575.58 | 489.25 | 15.0 | 28 | 16,116 | 649.38 | exit: close > 10 EMA |
+| MEDANTA | DIP | 76 | 1436.90 | 1381.58 | 1174.34 | 15.0 | 12 | 16,579 | 1465.57 | exit: close > 10 EMA |
+| KRBL | DIP | 70 | 412.60 | 395.38 | 336.07 | 15.0 | 42 | 16,606 | 416.31 | exit: close > 10 EMA |
+| DCBBANK | DIP | 78 | 221.00 | 208.62 | 177.32 | 15.0 | 79 | 16,481 | 226.94 | exit: close > 10 EMA |
+| AMANTA | DIP | 94 | 203.04 | 180.39 | 153.34 | 15.0 | 92 | 16,596 | 213.47 | exit: close > 10 EMA |
+| RATNAVEER | DIP | 98 | 388.10 | 366.06 | 311.15 | 15.0 | 45 | 16,473 | 386.73 | exit: close > 10 EMA |
+| COMSYN | DIP | 93 | 266.76 | 248.85 | 211.52 | 15.0 | 66 | 16,424 | 265.51 | exit: close > 10 EMA |
+| TIPSMUSIC | DIP | 88 | 766.25 | 726.78 | 617.76 | 15.0 | 22 | 15,989 | 785.75 | exit: close > 10 EMA |
+| APLLTD | DIP | 87 | 1013.30 | 975.35 | 829.05 | 15.0 | 17 | 16,581 | 1017.32 | exit: close > 10 EMA |
+| HIKAL | DIP | 74 | 221.66 | 211.77 | 180.01 | 15.0 | 78 | 16,518 | 223.65 | exit: close > 10 EMA |
+| KOPRAN | DIP | 97 | 267.35 | 246.83 | 209.81 | 15.0 | 67 | 16,538 | 270.98 | exit: close > 10 EMA |
+| ORCHPHARMA | DIP | 81 | 954.45 | 898.63 | 763.84 | 15.0 | 18 | 16,175 | 950.35 | exit: close > 10 EMA |
+| PNBHOUSING | DIP | 81 | 1163.00 | 1119.64 | 951.70 | 15.0 | 14 | 15,675 | 1158.21 | exit: close > 10 EMA |
+| KRISHANA | DIP | 97 | 240.44 | 227.88 | 193.70 | 15.0 | 73 | 16,635 | 243.32 | exit: close > 10 EMA |
+| THELEELA | BREAKOUT | 95 | 709.85 | 717.88 | 689.94 | 3.9 | 89 | 63,892 | 787.73 | 20 EMA |
+| GLAND | BREAKOUT | 95 | 3468.80 | 3503.59 | 3397.57 | 3.0 | 23 | 80,583 | 3768.66 | 20 EMA |
+| PARAS | BREAKOUT | 95 | 1399.90 | 1417.83 | 1365.62 | 3.7 | 47 | 66,638 | 1548.34 | 20 EMA |
+| ANTHEM | BREAKOUT | 91 | 1020.65 | 1042.48 | 1009.86 | 3.1 | 76 | 79,229 | 1124.04 | 20 EMA |
+| BOSCHLTD | BREAKOUT | 90 | 53100.00 | 53707.20 | 52322.44 | 2.6 | 1 | 53,707 | 57169.09 | 20 EMA |
+| PHOENIXLTD | BREAKOUT | 89 | 2331.60 | 2336.26 | 2254.42 | 3.5 | 30 | 70,088 | 2540.87 | 20 EMA |
+| FEDERALBNK | BREAKOUT | 87 | 377.60 | 378.36 | 368.47 | 2.6 | 252 | 95,346 | 403.07 | 20 EMA |
+| ICICIBANK | BREAKOUT | 85 | 1685.10 | 1688.47 | 1648.84 | 2.4 | 63 | 106,374 | 1787.56 | 20 EMA |
+| FINEORG | BREAKOUT | 84 | 5803.00 | 5984.95 | 5777.93 | 3.5 | 12 | 71,819 | 6502.50 | 20 EMA |
+| GLAXO | BREAKOUT | 73 | 2831.80 | 2891.87 | 2799.47 | 3.2 | 27 | 78,081 | 3122.88 | 20 EMA |
+| SBC | READY | 98 | 70.10 | 71.43 | 69.69 | 2.4 | 1431 | 102,220 | 75.80 | 20 EMA |
+| ANANDRATHI | READY | 93 | 2440.00 | 2449.89 | 2415.88 | 1.4 | 51 | 124,944 | 2534.91 | 20 EMA |
+| RAYMOND | PULLBACK | 99 | 1279.50 | 1335.67 | 1242.17 | 7.0 | 26 | 34,727 | 1506.08 | 10 EMA |
+| CCAVENUE | PULLBACK | 99 | 119.30 | 123.24 | 114.61 | 7.0 | 289 | 35,615 | 137.65 | 20 EMA |
+| RPEL | PULLBACK | 98 | 2005.70 | 2016.02 | 1876.80 | 6.9 | 17 | 34,272 | 2258.84 | 20 EMA |
+| KMEW | PULLBACK | 97 | 705.40 | 713.22 | 678.00 | 4.9 | 70 | 49,926 | 814.44 | 10 EMA |
+| UNIMECH | PULLBACK | 97 | 1863.80 | 1888.77 | 1756.56 | 7.0 | 18 | 33,998 | 2119.54 | 20 EMA |
+| NITINSPIN | PULLBACK | 95 | 720.45 | 725.40 | 675.50 | 6.9 | 50 | 36,270 | 795.46 | 20 EMA |
+| QPOWER | PULLBACK | 95 | 1581.60 | 1618.73 | 1505.42 | 7.0 | 22 | 35,612 | 1834.32 | 10 EMA |
+| SONACOMS | PULLBACK | 94 | 918.90 | 920.74 | 856.29 | 7.0 | 38 | 34,988 | 981.87 | 20 EMA |
+| HONASA | PULLBACK | 94 | 531.90 | 539.38 | 507.75 | 5.9 | 79 | 42,611 | 590.99 | 20 EMA |
+| ACMESOLAR | PULLBACK | 94 | 433.80 | 436.67 | 412.00 | 5.7 | 101 | 44,104 | 471.02 | 20 EMA |
+| LENSKART | PULLBACK | 93 | 734.15 | 748.74 | 710.85 | 5.1 | 65 | 48,668 | 807.59 | 20 EMA |
+| SHYAMMETL | PULLBACK | 93 | 1319.00 | 1329.95 | 1283.10 | 3.5 | 53 | 70,488 | 1444.18 | 20 EMA |
+| ASTRAMICRO | PULLBACK | 93 | 1742.30 | 1750.29 | 1627.77 | 7.0 | 20 | 35,006 | 1919.00 | 20 EMA |
+| MANAKCOAT | PULLBACK | 93 | 166.82 | 168.36 | 156.57 | 7.0 | 212 | 35,691 | 194.27 | 10 EMA |
+| AAREYDRUGS | PULLBACK | 92 | 113.46 | 114.98 | 108.21 | 5.9 | 369 | 42,427 | 129.25 | 20 EMA |
+| AUROPHARMA | PULLBACK | 91 | 1858.00 | 1861.72 | 1787.90 | 4.0 | 33 | 61,437 | 1970.85 | 20 EMA |
+| RADICO | PULLBACK | 91 | 4808.60 | 4818.22 | 4606.10 | 4.4 | 11 | 53,000 | 5143.22 | 20 EMA |
+| DALMIASUG | PULLBACK | 91 | 486.70 | 500.45 | 465.42 | 7.0 | 71 | 35,532 | 569.04 | 10 EMA |
+| KRISHNADEF | PULLBACK | 91 | 1325.60 | 1350.70 | 1256.15 | 7.0 | 26 | 35,118 | 1526.91 | 10 EMA |
+| ETERNAL | PULLBACK | 90 | 381.80 | 382.56 | 360.80 | 5.7 | 114 | 43,612 | 408.02 | 20 EMA |
+| YATHARTH | PULLBACK | 90 | 1107.60 | 1117.23 | 1055.05 | 5.6 | 40 | 44,689 | 1219.73 | 20 EMA |
+| BLSE | PULLBACK | 90 | 152.18 | 156.31 | 145.37 | 7.0 | 228 | 35,639 | 169.84 | 20 EMA |
+| INDHOTEL | PULLBACK | 89 | 894.30 | 896.79 | 873.94 | 2.5 | 109 | 97,750 | 952.63 | 20 EMA |
+| RKFORGE | PULLBACK | 89 | 782.75 | 796.49 | 741.05 | 7.0 | 45 | 35,842 | 874.37 | 20 EMA |
+| COFORGE | PULLBACK | 89 | 2099.90 | 2104.10 | 1956.81 | 7.0 | 16 | 33,666 | 2298.62 | 20 EMA |
+| FLUOROCHEM | PULLBACK | 88 | 4921.70 | 4975.43 | 4708.40 | 5.4 | 9 | 44,779 | 5454.79 | 20 EMA |
+| PPLPHARMA | PULLBACK | 88 | 239.93 | 242.18 | 230.00 | 5.0 | 205 | 49,648 | 263.45 | 20 EMA |
+| SANATHAN | PULLBACK | 88 | 565.95 | 586.17 | 545.14 | 7.0 | 60 | 35,170 | 653.46 | 20 EMA |
+| RAYMONDREL | PULLBACK | 88 | 656.40 | 675.35 | 628.07 | 7.0 | 52 | 35,118 | 750.59 | 20 EMA |
+| JYOTICNC | PULLBACK | 87 | 1092.60 | 1099.14 | 1022.20 | 7.0 | 32 | 35,173 | 1215.10 | 20 EMA |
+| ASKAUTOLTD | PULLBACK | 87 | 634.00 | 651.25 | 623.70 | 4.2 | 90 | 58,612 | 720.63 | 20 EMA |
+| WELENT | PULLBACK | 87 | 715.20 | 721.19 | 680.00 | 5.7 | 60 | 43,271 | 795.48 | 20 EMA |
+| GROWW | PULLBACK | 87 | 224.44 | 226.62 | 218.00 | 3.8 | 289 | 65,494 | 246.63 | 20 EMA |
+| SHAILY | PULLBACK | 87 | 3425.80 | 3465.72 | 3223.12 | 7.0 | 10 | 34,657 | 3828.39 | 20 EMA |
+| NYKAA | PULLBACK | 86 | 361.95 | 362.67 | 349.30 | 3.7 | 186 | 67,457 | 387.41 | 20 EMA |
+| MOTHERSON | PULLBACK | 86 | 172.93 | 173.28 | 161.15 | 7.0 | 206 | 35,695 | 189.29 | 20 EMA |
+| ARFIN | PULLBACK | 86 | 94.23 | 95.19 | 91.73 | 3.6 | 722 | 68,727 | 105.31 | 20 EMA |
+| GESHIP | PULLBACK | 85 | 1559.90 | 1582.16 | 1530.00 | 3.3 | 47 | 74,361 | 1717.01 | 20 EMA |
+| GRAPHITE | PULLBACK | 84 | 807.60 | 813.62 | 783.95 | 3.6 | 84 | 68,344 | 878.77 | 20 EMA |
+| TVSMOTOR | PULLBACK | 83 | 4613.90 | 4623.23 | 4473.40 | 3.2 | 16 | 73,972 | 4908.64 | 20 EMA |
+| LALPATHLAB | PULLBACK | 83 | 2006.20 | 2049.09 | 1978.80 | 3.4 | 35 | 71,718 | 2217.16 | 20 EMA |
+| REGAAL | PULLBACK | 83 | 96.69 | 98.40 | 93.22 | 5.3 | 482 | 47,427 | 111.54 | 10 EMA |
+| ARTEMISMED | PULLBACK | 82 | 334.40 | 341.38 | 317.48 | 7.0 | 104 | 35,504 | 375.00 | 20 EMA |
+| PWL | PULLBACK | 82 | 137.95 | 138.98 | 130.86 | 5.8 | 307 | 42,666 | 153.42 | 20 EMA |
+| PETRONET | PULLBACK | 81 | 335.00 | 335.67 | 321.30 | 4.3 | 173 | 58,071 | 354.82 | 20 EMA |
+| HAL | PULLBACK | 81 | 5274.20 | 5316.61 | 4944.45 | 7.0 | 6 | 31,900 | 5675.29 | 20 EMA |
+| ARVIND | PULLBACK | 81 | 519.15 | 537.07 | 507.10 | 5.6 | 83 | 44,577 | 574.79 | 20 EMA |
+| ABCAPITAL | PULLBACK | 80 | 427.15 | 428.00 | 404.00 | 5.6 | 104 | 44,512 | 458.34 | 20 EMA |
+| WEWORK | PULLBACK | 80 | 708.00 | 711.42 | 661.62 | 7.0 | 50 | 35,571 | 769.08 | 20 EMA |
+| RBLBANK | PULLBACK | 79 | 394.10 | 396.69 | 385.77 | 2.8 | 228 | 90,446 | 424.81 | 20 EMA |
+| MINDACORP | PULLBACK | 79 | 722.05 | 729.96 | 705.58 | 3.3 | 102 | 74,456 | 805.40 | 20 EMA |
+| METROPOLIS | PULLBACK | 78 | 590.75 | 598.85 | 564.50 | 5.7 | 72 | 43,117 | 648.26 | 20 EMA |
+| PROTEAN | PULLBACK | 78 | 698.00 | 714.63 | 680.60 | 4.8 | 73 | 52,168 | 808.59 | 10 EMA |
+| POONAWALLA | PULLBACK | 77 | 503.90 | 516.98 | 490.25 | 5.2 | 93 | 48,079 | 565.64 | 20 EMA |
+| GAIL | PULLBACK | 77 | 190.63 | 191.01 | 184.31 | 3.5 | 373 | 71,247 | 201.66 | 20 EMA |
+| KAJARIACER | PULLBACK | 76 | 1217.90 | 1230.76 | 1199.10 | 2.6 | 78 | 95,999 | 1312.32 | 20 EMA |
+| BAJFINANCE | PULLBACK | 74 | 1097.45 | 1099.64 | 1069.14 | 2.8 | 81 | 89,071 | 1175.80 | 20 EMA |
+| VMART | PULLBACK | 73 | 778.60 | 792.38 | 762.95 | 3.7 | 84 | 66,560 | 868.83 | 20 EMA |
 
 ## Strongest without a setup
 
 | Symbol | RS | Close | % off high | Pivot |
 |---|---|---|---|---|
-| CUPID | 99 | 389.5 | -0.9 | 393.0 |
-| SHREEJISPG | 99 | 923.7 | -1.5 | 937.95 |
-| TFCILTD | 99 | 173.97 | -0.6 | 175.0 |
-| GCSL | 99 | 851.55 | -1.6 | 865.5 |
-| RATNAVEER | 99 | 398.3 | -11.1 | 411.65 |
+| SHREEJISPG | 99 | 922.55 | -2.4 | 937.95 |
+| ATHERENERG | 99 | 2002.8 | -0.9 | 2021.5 |
+| SSWL | 99 | 505.5 | -14.2 | 588.8 |
+| MENONBE | 99 | 334.7 | -14.2 | 389.9 |
+| LAURUSLABS | 98 | 2573.7 | 0.0 | 2532.0 |
 
-Extended, don't chase: WELSPUNLIV, SPORTKING, GREAVESCOT, GHCLTEXTIL, SYNCOMF, STYLEBAAZA, HINDOILEXP, ARIS, DHAMPURSUG, ACE, BEML
+Extended, don't chase: CUPID, WELSPUNLIV, ICIL, DIVISLAB, SPORTKING, SHALPAINTS, GREAVESCOT, GHCLTEXTIL, EIMCOELECO, PGIL, KDDL, MCX, DBOL, SUBEXLTD, SYNCOMF, HINDOILEXP, STYLEBAAZA, ABDL, ARIS, DYNAMATECH, PDSL, ACE, IGIL, DHAMPURSUG, WOCKPHARMA, URBANCO, BEML, DELTACORP, AGARWALEYE, PRESTIGE, SHARDAMOTR, BAJAJHLDNG
 
-## Previous shortlist (2026-11-26) today
+## Previous shortlist (2026-11-27) today
 
-- ROLEXRINGS: FILLED
-- SANATHAN: limit not reached, not bought
 - VRLLOG: limit not reached, not bought
-- WESTLIFE: FILLED
-- MMFL: limit not reached, not bought
+- KTKBANK: limit not reached, not bought
+- BOROLTD: limit not reached, not bought

@@ -1,0 +1,14 @@
+{
+ "symbol": "MEDANTA",
+ "setup": "second-scanner dip",
+ "asof": "2026-11-30",
+ "entry": 1381.58,
+ "stop": 1174.34,
+ "target": 1465.57,
+ "risk_per_share": 207.24,
+ "risk_pct": 15.0,
+ "reward_risk": 0.41,
+ "max_hold_days": 5,
+ "stop_rule": "price:1174.34",
+ "qty": 12
+}

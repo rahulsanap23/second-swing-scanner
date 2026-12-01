@@ -1,0 +1,14 @@
+{
+ "symbol": "SATIN",
+ "setup": "second-scanner dip",
+ "asof": "2026-11-30",
+ "entry": 230.82,
+ "stop": 196.2,
+ "target": 252.89,
+ "risk_per_share": 34.62,
+ "risk_pct": 15.0,
+ "reward_risk": 0.64,
+ "max_hold_days": 5,
+ "stop_rule": "price:196.20",
+ "qty": 72
+}

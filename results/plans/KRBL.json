@@ -1,0 +1,14 @@
+{
+ "symbol": "KRBL",
+ "setup": "second-scanner dip",
+ "asof": "2026-11-30",
+ "entry": 395.38,
+ "stop": 336.07,
+ "target": 416.31,
+ "risk_per_share": 59.31,
+ "risk_pct": 15.0,
+ "reward_risk": 0.35,
+ "max_hold_days": 5,
+ "stop_rule": "price:336.07",
+ "qty": 42
+}

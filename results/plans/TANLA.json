@@ -1,14 +1,14 @@
 {
  "symbol": "TANLA",
  "setup": "second-scanner dip",
- "asof": "2026-11-27",
- "entry": 575.83,
- "stop": 489.46,
- "target": 656.64,
- "risk_per_share": 86.37,
+ "asof": "2026-11-30",
+ "entry": 575.58,
+ "stop": 489.25,
+ "target": 649.38,
+ "risk_per_share": 86.33,
  "risk_pct": 15.0,
- "reward_risk": 0.94,
+ "reward_risk": 0.85,
  "max_hold_days": 5,
- "stop_rule": "price:489.46",
+ "stop_rule": "price:489.25",
  "qty": 28
 }

@@ -1,0 +1,14 @@
+{
+ "symbol": "CUB",
+ "setup": "second-scanner dip",
+ "asof": "2026-11-30",
+ "entry": 218.43,
+ "stop": 185.67,
+ "target": 235.64,
+ "risk_per_share": 32.76,
+ "risk_pct": 15.0,
+ "reward_risk": 0.53,
+ "max_hold_days": 5,
+ "stop_rule": "price:185.67",
+ "qty": 76
+}

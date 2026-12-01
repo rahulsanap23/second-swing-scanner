@@ -1,14 +1,14 @@
 {
  "symbol": "VRLLOG",
  "setup": "second-scanner dip",
- "asof": "2026-11-27",
- "entry": 294.43,
- "stop": 250.27,
- "target": 326.71,
- "risk_per_share": 44.16,
+ "asof": "2026-11-30",
+ "entry": 295.58,
+ "stop": 251.25,
+ "target": 324.49,
+ "risk_per_share": 44.33,
  "risk_pct": 15.0,
- "reward_risk": 0.73,
+ "reward_risk": 0.65,
  "max_hold_days": 5,
- "stop_rule": "price:250.27",
+ "stop_rule": "price:251.25",
  "qty": 56
 }

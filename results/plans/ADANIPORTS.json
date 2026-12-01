@@ -1,14 +1,14 @@
 {
  "symbol": "ADANIPORTS",
  "setup": "second-scanner dip",
- "asof": "2026-11-27",
- "entry": 1829.63,
- "stop": 1555.19,
- "target": 1906.04,
- "risk_per_share": 274.44,
+ "asof": "2026-11-30",
+ "entry": 1799.52,
+ "stop": 1529.59,
+ "target": 1896.58,
+ "risk_per_share": 269.93,
  "risk_pct": 15.0,
- "reward_risk": 0.28,
+ "reward_risk": 0.36,
  "max_hold_days": 5,
- "stop_rule": "price:1555.19",
+ "stop_rule": "price:1529.59",
  "qty": 9
 }
