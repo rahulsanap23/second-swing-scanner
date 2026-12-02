@@ -1,0 +1,14 @@
+{
+ "symbol": "TCPLPACK",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-02",
+ "entry": 4033.97,
+ "stop": 3428.87,
+ "target": 4342.08,
+ "risk_per_share": 605.1,
+ "risk_pct": 15.0,
+ "reward_risk": 0.51,
+ "max_hold_days": 5,
+ "stop_rule": "price:3428.87",
+ "qty": 4
+}

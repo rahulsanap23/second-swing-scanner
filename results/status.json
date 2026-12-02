@@ -1,6 +1,6 @@
 {
- "run_at_ist": "2026-12-01T22:08+05:30",
- "expected_date": "2026-12-01",
+ "run_at_ist": "2026-12-02T19:20+05:30",
+ "expected_date": "2026-12-02",
  "eod2_last_update": "2026-11-13",
  "days_needed": [
   "2026-11-16",
@@ -13,7 +13,8 @@
   "2026-11-26",
   "2026-11-27",
   "2026-11-30",
-  "2026-12-01"
+  "2026-12-01",
+  "2026-12-02"
  ],
  "days": [
   {
@@ -90,13 +91,20 @@
    "date": "2026-12-01",
    "stocks_source": "nse-sec_bhavdata_full",
    "stocks_rows": 2976,
-   "indices_rows": 141,
+   "indices_rows": 161,
+   "indices_source": "nse-ind_close_all"
+  },
+  {
+   "date": "2026-12-02",
+   "stocks_source": "nse-sec_bhavdata_full",
+   "stocks_rows": 2976,
+   "indices_rows": 156,
    "indices_source": "nse-ind_close_all"
   }
  ],
  "errors": [],
- "data_date": "2026-12-01",
+ "data_date": "2026-12-02",
  "fresh": true,
  "sectors_stale": false,
- "scan_asof": "2026-12-01"
+ "scan_asof": "2026-12-02"
 }

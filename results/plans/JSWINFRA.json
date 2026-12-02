@@ -1,0 +1,14 @@
+{
+ "symbol": "JSWINFRA",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-02",
+ "entry": 333.16,
+ "stop": 283.19,
+ "target": 350.1,
+ "risk_per_share": 49.97,
+ "risk_pct": 15.0,
+ "reward_risk": 0.34,
+ "max_hold_days": 5,
+ "stop_rule": "price:283.19",
+ "qty": 50
+}

@@ -1,0 +1,14 @@
+{
+ "symbol": "LGEINDIA",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-02",
+ "entry": 1671.93,
+ "stop": 1421.14,
+ "target": 1753.08,
+ "risk_per_share": 250.79,
+ "risk_pct": 15.0,
+ "reward_risk": 0.32,
+ "max_hold_days": 5,
+ "stop_rule": "price:1421.14",
+ "qty": 9
+}

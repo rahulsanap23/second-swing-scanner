@@ -1,14 +1,14 @@
 {
  "symbol": "GABRIEL",
  "setup": "second-scanner dip",
- "asof": "2026-12-01",
- "entry": 1402.48,
- "stop": 1192.11,
- "target": 1515.69,
- "risk_per_share": 210.37,
+ "asof": "2026-12-02",
+ "entry": 1351.7,
+ "stop": 1148.95,
+ "target": 1503.91,
+ "risk_per_share": 202.75,
  "risk_pct": 15.0,
- "reward_risk": 0.54,
+ "reward_risk": 0.75,
  "max_hold_days": 5,
- "stop_rule": "price:1192.11",
- "qty": 11
+ "stop_rule": "price:1148.95",
+ "qty": 12
 }
