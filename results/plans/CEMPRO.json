@@ -1,0 +1,14 @@
+{
+ "symbol": "CEMPRO",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-03",
+ "entry": 1215.48,
+ "stop": 1033.16,
+ "target": 1343.81,
+ "risk_per_share": 182.32,
+ "risk_pct": 15.0,
+ "reward_risk": 0.7,
+ "max_hold_days": 5,
+ "stop_rule": "price:1033.16",
+ "qty": 13
+}

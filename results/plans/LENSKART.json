@@ -1,0 +1,14 @@
+{
+ "symbol": "LENSKART",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-03",
+ "entry": 685.85,
+ "stop": 582.97,
+ "target": 722.37,
+ "risk_per_share": 102.88,
+ "risk_pct": 15.0,
+ "reward_risk": 0.35,
+ "max_hold_days": 5,
+ "stop_rule": "price:582.97",
+ "qty": 24
+}
