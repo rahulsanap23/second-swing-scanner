@@ -1,0 +1,14 @@
+{
+ "symbol": "TORNTPHARM",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-04",
+ "entry": 4863.24,
+ "stop": 4133.75,
+ "target": 4976.75,
+ "risk_per_share": 729.49,
+ "risk_pct": 15.0,
+ "reward_risk": 0.16,
+ "max_hold_days": 5,
+ "stop_rule": "price:4133.75",
+ "qty": 3
+}

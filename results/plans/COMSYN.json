@@ -1,14 +1,14 @@
 {
  "symbol": "COMSYN",
  "setup": "second-scanner dip",
- "asof": "2026-12-03",
- "entry": 241.18,
- "stop": 205.0,
- "target": 265.12,
- "risk_per_share": 36.18,
+ "asof": "2026-12-04",
+ "entry": 238.03,
+ "stop": 202.33,
+ "target": 263.42,
+ "risk_per_share": 35.7,
  "risk_pct": 15.0,
- "reward_risk": 0.66,
+ "reward_risk": 0.71,
  "max_hold_days": 5,
- "stop_rule": "price:205.00",
- "qty": 69
+ "stop_rule": "price:202.33",
+ "qty": 70
 }

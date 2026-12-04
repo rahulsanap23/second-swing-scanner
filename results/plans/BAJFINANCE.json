@@ -1,0 +1,14 @@
+{
+ "symbol": "BAJFINANCE",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-04",
+ "entry": 1025.24,
+ "stop": 871.45,
+ "target": 1086.24,
+ "risk_per_share": 153.79,
+ "risk_pct": 15.0,
+ "reward_risk": 0.4,
+ "max_hold_days": 5,
+ "stop_rule": "price:871.45",
+ "qty": 16
+}

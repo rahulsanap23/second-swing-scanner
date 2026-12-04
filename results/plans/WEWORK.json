@@ -1,0 +1,14 @@
+{
+ "symbol": "WEWORK",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-04",
+ "entry": 656.79,
+ "stop": 558.27,
+ "target": 693.1,
+ "risk_per_share": 98.52,
+ "risk_pct": 15.0,
+ "reward_risk": 0.37,
+ "max_hold_days": 5,
+ "stop_rule": "price:558.27",
+ "qty": 25
+}
