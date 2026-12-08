@@ -1,0 +1,14 @@
+{
+ "symbol": "NILKAMAL",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-07",
+ "entry": 1870.13,
+ "stop": 1589.61,
+ "target": 2012.51,
+ "risk_per_share": 280.52,
+ "risk_pct": 15.0,
+ "reward_risk": 0.51,
+ "max_hold_days": 5,
+ "stop_rule": "price:1589.61",
+ "qty": 8
+}

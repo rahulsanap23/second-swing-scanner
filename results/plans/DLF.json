@@ -1,0 +1,14 @@
+{
+ "symbol": "DLF",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-07",
+ "entry": 763.41,
+ "stop": 648.9,
+ "target": 792.74,
+ "risk_per_share": 114.51,
+ "risk_pct": 15.0,
+ "reward_risk": 0.26,
+ "max_hold_days": 5,
+ "stop_rule": "price:648.90",
+ "qty": 21
+}
