@@ -1,0 +1,14 @@
+{
+ "symbol": "DYNAMATECH",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-08",
+ "entry": 13575.18,
+ "stop": 11538.9,
+ "target": 14260.14,
+ "risk_per_share": 2036.28,
+ "risk_pct": 15.0,
+ "reward_risk": 0.34,
+ "max_hold_days": 5,
+ "stop_rule": "price:11538.90",
+ "qty": 1
+}

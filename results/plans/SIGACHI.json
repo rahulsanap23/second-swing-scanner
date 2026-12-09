@@ -1,0 +1,14 @@
+{
+ "symbol": "SIGACHI",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-08",
+ "entry": 28.19,
+ "stop": 23.96,
+ "target": 30.19,
+ "risk_per_share": 4.23,
+ "risk_pct": 15.01,
+ "reward_risk": 0.47,
+ "max_hold_days": 5,
+ "stop_rule": "price:23.96",
+ "qty": 591
+}
