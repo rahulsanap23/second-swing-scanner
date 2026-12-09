@@ -77,7 +77,8 @@ def main():
     try:                                       # stocks still held after today's bar: don't pick them again
         # look back 3 weeks whatever the dashboard's track_since is, so a fresh dashboard start can't hide
         # a stock bought from an earlier report
-        tracker.TRACK_SINCE = (dt.date.fromisoformat(out["asof"]) - dt.timedelta(days=21)).isoformat()
+        tracker.TRACK_SINCE = max((dt.date.fromisoformat(out["asof"]) - dt.timedelta(days=21)).isoformat(),
+                                  screener.P.get("holdings_since") or "0000-00-00")
         held = {t["symbol"]: t["entry_date"] for t in tracker.run(EOD2)["trades"] if t["status"] == "OPEN"}
     except Exception as e:  # noqa: BLE001
         print(f"::warning::Holdings check failed: {type(e).__name__}: {e}")

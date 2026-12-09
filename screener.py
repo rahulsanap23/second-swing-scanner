@@ -61,9 +61,11 @@ P = dict(
     dip_exit_ema=10,       # sell at the NEXT OPEN after the stock CLOSES above its 10-day EMA, or after the close of
                            # day hold_sessions (27 Nov 2026: was "at that close"; next open +1.01% vs +0.66% a trade)
     fill_through_pct=0.2,  # tracker/backtest: a limit fills only if the low trades this % through it (or opens below)
-    track_since="2026-11-27",  # the tracker/dashboard follows picks from this data date on (fresh start with the
-                               # 27 Nov 2026 rules, first reported Mon 30 Nov; older scans stay in results/history
-                               # but are not tracked)
+    track_since="2026-12-09",  # the tracker/dashboard follows picks from this data date on (9 Dec 2026: fresh start
+                               # with the buy-at-the-open rule, first reported Thu 10 Dec; older scans stay in
+                               # results/history but are not tracked)
+    holdings_since="2026-12-09",  # the "already held, don't re-pick" check ignores tracker trades from scans before
+                                  # this date (older picks were never bought under the open rule)
     rules_version="2026-12-09",  # shown in the report and tracker (buy at the open; 27 Nov: breadth check, 15% stop,
                                  # skip stocks held)
 )
