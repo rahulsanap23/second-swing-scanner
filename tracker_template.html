@@ -120,7 +120,7 @@ function summary(T) {
 
 const STATUS = {
   "TARGET HIT": ["Sold at target", "p-win"], "EXIT 10EMA": ["Sold at target", "p-win"], "STOP HIT": ["Stop loss hit", "p-loss"], "OPEN": ["Holding", "p-open"],
-  "WAITING": ["Waiting to buy", "p-idle"], "NOT TRIGGERED": ["Not bought", "p-idle"], "SKIPPED": ["Not bought", "p-idle"],
+  "WAITING": ["Waiting to buy", "p-idle"], "NOT TRIGGERED": ["Not bought", "p-idle"], "SKIPPED": ["Not bought (gap up)", "p-idle"],
   "BREAKEVEN": ["Sold at buy price", "p-idle"], "DATA ISSUE": ["Check data", "p-idle"], [SOLD]: ["Sold on day " + MAXD, "p-idle"],
 };
 function when(t) {
@@ -162,12 +162,12 @@ function render() {
         return `<tr>
           <td class="stock"><b>${esc(t.symbol)}</b>${MODE === "all" && inReport(t) ? '<span class="tag">report</span>' : ""}<span class="sub">${esc(t.company || "")}</span></td>
           <td>${esc(day(s[0]))}${s.length > 1 ? `<span class="x" title="Suggested ${s.length} days">×${s.length}</span>` : ""}</td>
-          <td class="r num">${fmt(t.entry)}<span class="sub">${t.fill ? "bought at " + fmt(t.fill) : t.setup === "DIP" ? "limit order" : "buy-stop"}</span></td>
+          <td class="r num">${t.fill ? fmt(t.fill) : t.skip_above ? "open ≤ " + fmt(t.skip_above) : fmt(t.entry)}<span class="sub">${t.fill ? "bought at the open" : t.skip_above ? "9:15 open, close " + fmt(t.close_at_pick) : t.setup === "DIP" ? "limit order" : "buy-stop"}</span></td>
           <td class="r num">${(() => { const lvl = t.setup === "DIP" && t.status === "OPEN" && t.ema_now != null ? t.ema_now : t.t1, base = t.fill || t.entry;
             return `${fmt(lvl)}<span class="sub">${pct((lvl / base - 1) * 100)}${t.setup === "DIP" ? " · close above" : ""}</span>`; })()}</td>
           <td class="r num">${fmt(t.stop)}<span class="sub">${pct(((t.stop_now || t.stop) / (t.fill || t.entry) - 1) * 100)}</span></td>
-          <td class="r num">${fmt(t.cmp)}${t.cmp == null || !t.fill ? "" : (() => { const b = t.status === "OPEN" ? t.cmp : t.exit_price; if (b == null) return ""; const c = (b / t.fill - 1) * 100;
-            return `<span class="chg ${c > 0 ? "pos" : c < 0 ? "neg" : ""}" title="vs your buy price">${c > 0 ? "▲ " : c < 0 ? "▼ " : ""}${Math.abs(c).toFixed(1)}%</span>`; })()}</td>
+          <td class="r num">${fmt(t.cmp)}${t.cmp == null ? "" : (() => { const base = t.fill || t.entry, b = t.fill ? (t.status === "OPEN" ? t.cmp : t.exit_price) : t.cmp; if (b == null || !base) return ""; const c = (b / base - 1) * 100;
+            return `<span class="chg ${c > 0 ? "pos" : c < 0 ? "neg" : ""}" title="${t.fill ? "vs your buy price" : t.skip_above ? "vs the pick-day close" : "vs the Buy at limit price"}">${c > 0 ? "▲ " : c < 0 ? "▼ " : ""}${Math.abs(c).toFixed(1)}%</span>`; })()}</td>
           <td><span class="pill ${st[1]}">${st[0]}</span></td>
           <td class="hit">${when(t)}</td></tr>`;
       }).join("") + "</tbody>";
@@ -182,9 +182,9 @@ fetch("reported.json", {cache: "no-store"}).then(r => r.ok ? r.json() : null).th
 }).catch(() => {});
 
 $("note").textContent = "Report picks = the stocks the 7:45 AM report gave you. All top 10 = every stock in each day's ranked shortlist. " +
-  "Buy at = the limit buy price, good for the next trading day only (Not bought = the price didn't trade at least 0.2% below it). " +
+  "Buy at = since 9 Dec 2026, buy at the next 9:15 open if it opens no more than 1% above the pick-day close (Not bought (gap up) = it opened higher); once bought it shows your buy price. Every pick since 27 Nov is replayed with this rule, including the ones first reported with the old limit order. " +
   "Sell at = the stock's 10-day average: once the stock closes above it, sell at the next morning's open (Sold at target). For a stock you hold it shows today's level, which moves a little each day; % is against your buy price. " +
-  "Stop loss = sell if it falls to this price (% against your buy price). If neither happens, sell at the open after day " + MAXD + " (Sold on day " + MAXD + "). " +
-  "Price now = the latest NSE close; the arrow % shows bought trades only, against your buy price. Older PULLBACK/BREAKOUT picks (before 13 Nov) used a buy-stop and Target 1. " +
+  "Stop loss = 15% below your buy price (% against your buy price). If neither happens, sell at the open after day " + MAXD + " (Sold on day " + MAXD + "). " +
+  "Price now = the latest NSE close; the arrow % is against your buy price once bought, or against the pick-day close while waiting or not bought. Older PULLBACK/BREAKOUT picks (before 13 Nov) used a buy-stop and Target 1. " +
   "Win rate = closed trades that made money. Results are before Zerodha charges (about 0.25% a trade).";
 </script>

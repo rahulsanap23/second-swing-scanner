@@ -164,7 +164,9 @@ def simulate(px, f, **kw):
             js = [j for j in js if busy_until.get(j, -1) < i + 1]
         for j in js[:n_pick]:
             c = C[i, j]
-            if k["entry"] == "open":
+            if weak and k["weak_limit_atr"] and (k["entry"] != "open" or k.get("weak_keep_limit")):
+                lim = c * (1 - k["weak_limit_atr"] * atr[i, j] / 100)
+            elif k["entry"] == "open":
                 lim = None
             elif weak and k["weak_limit_atr"]:
                 lim = c * (1 - k["weak_limit_atr"] * atr[i, j] / 100)
@@ -177,6 +179,10 @@ def simulate(px, f, **kw):
                 continue
             if lim is None:
                 fill = O[d, j]
+                if k.get("open_max_gap") is not None and fill > c * (1 + k["open_max_gap"] / 100):
+                    trades.append(dict(date=dates[i], sym=syms[j], filled=False, regime=reg, weak=weak,
+                                       turn=turn[i, j], fwd=(C[min(d + 4, len(dates) - 1), j] / c - 1) * 100))
+                    continue
             else:
                 trig = lim * 0.998 if k["fill"] == "strict" else lim
                 fill = None
@@ -249,3 +255,7 @@ if __name__ == "__main__":
     f = features(px)
     print(json.dumps(stats(simulate(px, f, fill="touch"), "old live rules, touch fills"), default=str))
     print(json.dumps(stats(simulate(px, f), "old live rules, strict fills"), default=str))
+    live = dict(breadth_min=45, weak_picks=3, weak_limit_atr=1.25, stop_pct=15, exit_next_open=True)
+    print(json.dumps(stats(simulate(px, f, **live), "27 Nov rules: limit below the close"), default=str))
+    print(json.dumps(stats(simulate(px, f, **dict(live, entry="open", open_max_gap=1.0)),
+                           "9 Dec rules: buy at the open, skip if > 1% above the close"), default=str))

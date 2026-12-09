@@ -150,16 +150,19 @@ def enrich_and_pick(out, hol, capital, n_pick=None, held=None):
     allowed = [s for s in (P.get("setups_allowed") or SETUP_RANK) if s in SETUP_RANK]
     rank = lambda c: (SETUP_RANK[c["setup"]], c.get("rsi2", 0) if c["setup"] == "DIP" else -c["rs_rating"])
     dip_only = allowed == ["DIP"]
+    open_buy = P.get("dip_entry", "open") == "open"
     mood_line = {"RED": f"Market RED (falling): {n_pick} picks at {size:.0%} size"
-                        + (f", buy limits {P['dip_limit_pct_red']:g}% below the close." if dip_only else "."),
+                        + (f", buy limits {P['dip_limit_pct_red']:g}% below the close." if dip_only and not open_buy
+                           else "."),
                  "YELLOW": f"Market YELLOW (mixed): {n_pick} picks at {size:.0%} size"
                            + ("." if dip_only else ", RS 85+ only.")}.get(regime)
     if weak:
         b = out.get("breadth", {})
         mood_line = ((mood_line + " ") if mood_line else "") + (
             f"Breadth WEAK ({b.get('pct_above_50dma')}% of stocks above their 50-day average, net new highs "
-            f"10-day avg {b.get('net_new_highs_10d_avg')}): {n_pick} picks, buy limits "
-            f"{P['weak_limit_atr']:g} x ATR below the close (deeper dips only).")
+            f"10-day avg {b.get('net_new_highs_10d_avg')}): {n_pick} picks"
+            + (" (dips bounce less in a weak market)." if open_buy else
+               f", buy limits {P['weak_limit_atr']:g} x ATR below the close (deeper dips only)."))
 
     asof = dt.date.fromisoformat(out["asof"])
     cands = out["candidates"]
@@ -204,13 +207,16 @@ def enrich_and_pick(out, hol, capital, n_pick=None, held=None):
     best, reserve = shortlist[:n_pick], shortlist[n_pick:]
 
     hold = P.get("hold_sessions", 5)
-    buy_day = add_trading_days(asof, 1, hol)                # the limit buy is good for this day only
+    buy_day = add_trading_days(asof, 1, hol)                # the buy (open or limit) is for this day only
     for c in shortlist:                                     # dates and % for the report and dashboard
         c["buy_date"] = buy_day.isoformat()
         c["sell_by"] = add_trading_days(buy_day, hold, hol).isoformat()       # the open after day `hold`
         c["buy_pct"] = round((c["entry"] / c["close"] - 1) * 100, 1)        # buy price vs last close
         c["sell_pct"] = round((c["t1"] / c["entry"] - 1) * 100, 1)          # sell level vs buy price
         c["stop_pct"] = round((c["stop"] / c["entry"] - 1) * 100, 1)        # stop loss vs buy price
+        if c.get("skip_above") is not None and c["setup"] == "DIP":          # open buy: highest open to buy at
+            c["buy_max"] = round(c["skip_above"], 2)
+            c["buy_max_pct"] = round((c["skip_above"] / c["close"] - 1) * 100, 1)
 
     if size < 1:                                       # smaller positions when the market is not GREEN
         for c in shortlist:

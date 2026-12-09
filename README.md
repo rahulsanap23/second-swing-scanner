@@ -38,7 +38,28 @@ Days appended from the daily files are not split-adjusted until EOD2 catches up;
 4. Setups: **DIP** (RSI(2) < 30 at the close: a 1–3 day dip in a trend-template leader; deepest dips ranked first), BREAKOUT (close > 21-day high on ≥1.5× volume), READY (tight base within 3% of pivot), PULLBACK (up-day bounce off a rising 20 EMA)
 5. Setup types: only DIP setups are picked since 13 Nov 2026 (`setups_allowed` in `screener.py`; `None` = DIP, BREAKOUT, READY and PULLBACK, in that order). DIP stocks are ranked deepest dip first (lowest RSI(2)). Skip if results fall within 7 sessions, the stock gapped 15% in 90 days (split check), or it is already held (an open trade in the tracker)
 6. Picks: 5 in GREEN, 5 at half size in YELLOW, 3 at half size in RED; at most 3 when breadth is WEAK
-7. DIP plan: next day's LIMIT buy 2% below the signal close (3% in RED; 1.25 × ATR(14) below it when breadth is WEAK), valid that day only; 15% disaster stop placed as a GTT (`dip_stop_pct`; also sets the size: 0.5% of ₹5 lakh = ₹2,500 risk ÷ 15% ≈ ₹16.7k a position before the market-mood size cut); once the stock CLOSES above its 10-day EMA, sell at the next morning's open; if neither happens, sell at the open after day 5 (since 27 Nov 2026; before, the sale was at that close)
+7. DIP plan (since 9 Dec 2026): buy at the next 9:15 OPEN if it opens no more than 1% above the signal close (`dip_entry`, `dip_open_max_gap_pct`), otherwise skip the stock that day (before 9 Dec: a LIMIT buy 2% below the close, 3% in RED, 1.25 × ATR(14) below it when breadth is WEAK); 15% disaster stop below the actual buy price placed as a GTT (`dip_stop_pct`; also sets the size: 0.5% of ₹5 lakh = ₹2,500 risk ÷ 15% ≈ ₹16.7k a position before the market-mood size cut); once the stock CLOSES above its 10-day EMA, sell at the next morning's open; if neither happens, sell at the open after day 5 (since 27 Nov 2026; before, the sale was at that close)
+
+## 9 Dec 2026: buy at the open instead of a limit below the close
+
+Live, 27 Nov – 8 Dec 2026: 1 of 47 limit orders filled. The limit sat 3–8% below the close (1.25 × ATR on
+weak-breadth days, which was every day), and the dipped stocks mostly bounced the next morning, so the dashboard
+showed them "up" against a price nobody could buy at. The entry is now the next 9:15 open, skipped if it opens
+more than 1% above the close. The tracker replays every pick since 27 Nov with this rule.
+
+`backtest.py`, same picks/exits/costs (strict fills, 15% stop, sell at the next open after a close above the 10 EMA
+or after day 5, weak breadth = 3 picks), 2018 – Dec 2026, about 8,100–8,300 signals each:
+
+| Entry | Fill rate | Avg / filled trade | Avg / signal | Weak-breadth days, per trade | 2025–26, per trade | Since Oct 2026, per trade | Years + (per signal) |
+|---|---|---|---|---|---|---|---|
+| Old: limit 2% (3% RED; weak 1.25 × ATR) | 20% | +0.98% | +0.19% | +1.50% (6% fill) | +1.05% | +1.48% | 8 of 9 |
+| **New: open, skip if > 1% above the close** | 86% | +0.33% | +0.28% | +0.04% | −0.06% | −1.37% | 7 of 9 |
+| Hybrid (not chosen): open ≤ 0.5% above in normal breadth, old limit in weak breadth | 38% | +0.70% | +0.27% | +1.35% | +0.56% | +0.75% | 9 of 9 |
+
+Chosen by the user on 9 Dec 2026 knowing the trade-off: about 4× as many trades and more total profit over
+2018–2026, but a much smaller edge per trade, and in weak markets like Oct–Dec 2026 the open buy has made about
+nothing or lost (the deep limit was protecting against that). Watch the first 50 closed trades; to go back set
+`dip_entry="limit"` in `screener.py`.
 
 ## 27 Nov 2026 fix: why the picks kept falling, and what changed
 

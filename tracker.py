@@ -6,10 +6,14 @@ is tracked. "best_on" lists the days a stock was in GitHub's own best picks (bef
 the dashboard shows the morning report's final picks (reported.json, saved into the dashboard by the
 morning task) and falls back to best_on for days without that file.
 
-DIP picks (since 13 Nov 2026; 27 Nov 2026 rules add the breadth check and a 15% stop, see "rules" per trade):
-  - The limit buy is valid on the next trading day only: FILLED if the stock opens at or below the limit or
-    that day's low trades 0.2% through it (a bare touch often doesn't fill), fill = min(open, limit);
-    otherwise NOT TRIGGERED (shown as "Not bought").
+DIP picks (since 13 Nov 2026; 27 Nov 2026 rules add the breadth check and a 15% stop; 9 Dec 2026: buy at the open):
+  - Buy at the next trading day's OPEN if it opens at or below the signal close + 1% (screener.P
+    "dip_open_max_gap_pct"); fill = that open, and the 15% disaster stop is set from the fill. If it opens
+    higher: SKIPPED (shown as "Not bought"). This rule is applied to every tracked pick, including the ones
+    published before 9 Dec under the old limit rule (their old limit price is kept as "old_limit").
+  - Old rule (screener.P["dip_entry"] = "limit"): the limit buy is valid on the next trading day only: FILLED if
+    the stock opens at or below the limit or that day's low trades 0.2% through it, fill = min(open, limit);
+    otherwise NOT TRIGGERED.
   - From the fill day on: low <= disaster stop -> STOP HIT (at min(open, stop)); else a CLOSE above the
     10-day EMA -> EXIT 10EMA at the NEXT day's open; else after the close of day 5 -> SOLD DAY 5 at the next open.
 
@@ -49,6 +53,19 @@ EXIT_EMA = screener.P.get("dip_exit_ema", 10)
 FILL_THROUGH = screener.P.get("fill_through_pct", 0.2)   # a limit counts as filled only if the low trades this % through it
                                                          # (or the stock opens below it), as in backtest.py
 TRACK_SINCE = screener.P.get("track_since") or "0000-00-00"
+OPEN_BUY = screener.P.get("dip_entry", "open") == "open"
+OPEN_GAP = screener.P.get("dip_open_max_gap_pct", 1.0)
+STOP_PCT = screener.P.get("dip_stop_pct", 15.0)
+
+
+def open_rule(c):
+    """Re-state a DIP pick under the open-buy rule (also for picks published under the old limit rule)."""
+    if not OPEN_BUY or c.get("setup") != "DIP":
+        return c
+    close = c["close"]
+    return dict(c, old_limit=c["entry"] if c.get("skip_above") is None else c.get("old_limit"), entry=close,
+                stop=round(close * (1 - STOP_PCT / 100), 2), skip_above=round(close * (1 + OPEN_GAP / 100), 2),
+                rules=screener.P.get("rules_version"))
 
 
 def load_picks():
@@ -63,6 +80,7 @@ def load_picks():
                 continue
             c = dict(c, asof=d["asof"], regime=d.get("regime"), in_best=c["symbol"] in best,
                      breadth_weak=d.get("breadth_weak"), rules=d.get("rules_version") or "2026-11-12")
+            c = open_rule(c)
             picks.setdefault(c["symbol"], []).append(c)
     return picks
 
@@ -83,7 +101,7 @@ def new_trade(p):
     return dict(symbol=p["symbol"], company=p.get("company"), setup=p["setup"], regime=p.get("regime"),
                 weak=p.get("breadth_weak"), rules=p.get("rules"),
                 suggested=[p["asof"]], best_on=[p["asof"]] if p.get("in_best") else [], close_at_pick=p["close"], entry=p["entry"], stop=p["stop"], t1=p["t1"],
-                sell_by=p.get("sell_by"),
+                sell_by=p.get("sell_by"), skip_above=p.get("skip_above"), old_limit=p.get("old_limit"),
                 status="WAITING", entry_date=None, fill=None, exit_date=None, exit_price=None,
                 days=None, last_close=None, result_pct=None, r_mult=None, flag="")
 
@@ -146,7 +164,15 @@ def track_symbol(picks, rows):
         # 1) evaluate today's bar
         if cur and cur["status"] == "WAITING" and r.Date > cur["suggested"][-1]:
             cur["eval_date"] = r.Date
-            if cur["setup"] == "DIP":                          # limit buy below the signal close
+            if cur["setup"] == "DIP" and cur.get("skip_above"):   # buy at the open unless it gapped up
+                if r.Open <= cur["skip_above"]:
+                    cur.update(status="OPEN", entry_date=r.Date, fill=round(r.Open, 2), days=1,
+                               stop=round(r.Open * (1 - STOP_PCT / 100), 2))
+                    check_exit(cur, r)
+                else:
+                    cur.update(status="SKIPPED", flag=f"opened {(r.Open / cur['close_at_pick'] - 1) * 100:+.1f}% vs the "
+                                                      f"close, above the {OPEN_GAP:g}% limit")
+            elif cur["setup"] == "DIP":                        # old rule: limit buy below the signal close
                 if r.Open <= cur["entry"] or r.Low <= cur["entry"] * (1 - FILL_THROUGH / 100):
                     cur.update(status="OPEN", entry_date=r.Date, fill=round(min(r.Open, cur["entry"]), 2), days=1)
                     check_exit(cur, r)
@@ -177,7 +203,8 @@ def track_symbol(picks, rows):
         elif cur and cur["status"] in ("NOT TRIGGERED", "SKIPPED") and cur.get("eval_date") == r.Date:
             add_day(cur, p, r.Date)
             cur.update(status="WAITING", entry=p["entry"], stop=p["stop"], t1=p["t1"], setup=p["setup"], flag="",
-                       sell_by=p.get("sell_by"))
+                       sell_by=p.get("sell_by"), skip_above=p.get("skip_above"), old_limit=p.get("old_limit"),
+                       close_at_pick=p["close"], rules=p.get("rules"))
         else:
             if cur:
                 trades.append(cur)
@@ -206,7 +233,7 @@ def track_symbol(picks, rows):
         t["cmp_date"] = rows[-1].Date if rows else None
         t["times_suggested"] = len(t["suggested"])
         t["t1_pct"] = round((t["t1"] / t["entry"] - 1) * 100, 1)
-        t["stop_pct"] = round((t["stop"] / t["entry"] - 1) * 100, 1)
+        t["stop_pct"] = round((t["stop"] / (t["fill"] or t["entry"]) - 1) * 100, 1)
     return trades
 
 
@@ -272,7 +299,8 @@ def run(data_dir):
     data_date = prices(daily, "nifty 500", "2000-01-01")[-1].Date if os.path.exists(nifty) else None
     return dict(generated=dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).isoformat(timespec="minutes"),
                 data_date=data_date, first_pick=min((t["suggested"][0] for t in trades), default=None),
-                rules=dict(skip_gap_pct=SKIP_GAP_PCT, max_days=MAX_DAYS, breakeven_at_r=BE_AT_R, exit_ema=EXIT_EMA,
+                rules=dict(dip_entry="open" if OPEN_BUY else "limit", open_max_gap_pct=OPEN_GAP,
+                           rules_version=screener.P.get("rules_version"), skip_gap_pct=SKIP_GAP_PCT, max_days=MAX_DAYS, breakeven_at_r=BE_AT_R, exit_ema=EXIT_EMA,
                            dip_since="2026-11-12", track_since=TRACK_SINCE), missing_price_files=missing,
                 summary=summarize(trades), trades=trades)
 

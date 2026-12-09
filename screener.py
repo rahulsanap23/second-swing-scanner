@@ -44,14 +44,17 @@ P = dict(
     # ---- DIP setup (buy a sharp 1-3 day dip in a trend-template stock; 2018-2026 backtest in README)
     dip_rsi2_max=30.0,     # RSI(2) below 30 at the close = a short-term dip (13 Nov 2026: raised from 10 so
                            # 3+ picks come on ~94% of days; deepest dips are still ranked first)
-    dip_limit_pct=2.0,     # next day's buy LIMIT this % below the signal close (day order; cancel if not filled)
-    dip_limit_pct_red=3.0, # deeper limit when the market is RED
+    dip_entry="open",      # 9 Dec 2026: buy at the next 9:15 OPEN (was a LIMIT 2-3% / 1.25 x ATR below the close,
+                           # which filled only ~20% of the time, 6% on weak-breadth days; see README "9 Dec 2026")
+    dip_open_max_gap_pct=1.0,  # skip the buy if the stock opens more than this % above the signal close
+    dip_limit_pct=2.0,     # old rule (dip_entry="limit"): next day's buy LIMIT this % below the signal close
+    dip_limit_pct_red=3.0, # old rule: deeper limit when the market is RED
     dip_stop_pct=15.0,     # disaster stop % below the buy price (27 Nov 2026: 12 -> 15; a tight stop hurts this
                            # setup, see README "27 Nov 2026 fix"; sizing uses it)
     # ---- breadth check (27 Nov 2026): the Nifty 500 can look fine while most stocks fall. Breadth is WEAK when
     # fewer than breadth_min % of stocks are above their 50-day average, or the 10-day average of net new
-    # 52-week highs is below 0. Then: at most picks_weak picks, and the buy limit goes weak_limit_atr x ATR(14)
-    # below the close (a deeper discount), because shallow dips keep falling in a weak tape.
+    # 52-week highs is below 0. Then: at most picks_weak picks (and, only with the old dip_entry="limit", the buy
+    # limit goes weak_limit_atr x ATR(14) below the close).
     breadth_min=45.0,
     picks_weak=3,
     weak_limit_atr=1.25,
@@ -61,7 +64,8 @@ P = dict(
     track_since="2026-11-27",  # the tracker/dashboard follows picks from this data date on (fresh start with the
                                # 27 Nov 2026 rules, first reported Mon 30 Nov; older scans stay in results/history
                                # but are not tracked)
-    rules_version="2026-11-27",  # shown in the report and tracker (breadth check, 15% stop, skip stocks held)
+    rules_version="2026-12-09",  # shown in the report and tracker (buy at the open; 27 Nov: breadth check, 15% stop,
+                                 # skip stocks held)
 )
 
 SECTORS = ["nifty auto", "nifty bank", "nifty it", "nifty pharma", "nifty fmcg", "nifty metal",
@@ -169,7 +173,7 @@ def run(data_dir, prev=None):
             d = d.loc[:asof]
         if d is None or d.empty or d.index[-1] != asof:
             continue
-        bars[sym.upper()] = dict(high=float(d.High.iloc[-1]), low=float(d.Low.iloc[-1]), close=float(d.Close.iloc[-1]))
+        bars[sym.upper()] = dict(open=float(d.Open.iloc[-1]), high=float(d.High.iloc[-1]), low=float(d.Low.iloc[-1]), close=float(d.Close.iloc[-1]))
         if len(d) < P["min_history"] or str(d["Series"].iloc[-1]) != "EQ":   # BE / trade-to-trade excluded
             continue
         c, h, l, v = d.Close, d.High, d.Low, d.Volume
@@ -271,18 +275,23 @@ def run(data_dir, prev=None):
         empty = dict(entry=np.nan, stop=np.nan, risk_pct=np.nan, pos_pct=np.nan, qty=np.nan, amount=np.nan,
                      t1=np.nan, skip_above=np.nan, breakeven_at=np.nan, trail="", note=note)
         if x.setup == "DIP":
-            # limit buy below the close; disaster stop; exit = close above the 10 EMA (t1 shows today's 10 EMA)
-            if weak:                                 # weak breadth: deeper limit, sized to the stock's ATR
-                lim = P["weak_limit_atr"] * x.atr_pct
+            # buy at the next open (entry = the signal close as the reference price; skip if the open is more than
+            # dip_open_max_gap_pct above it); disaster stop; exit = close above the 10 EMA (t1 shows today's 10 EMA)
+            if P.get("dip_entry", "open") == "open":
+                entry = x.close
+                skip = x.close * (1 + P["dip_open_max_gap_pct"] / 100)
             else:
-                lim = P["dip_limit_pct_red"] if regime == "RED" else P["dip_limit_pct"]
-            entry = x.close * (1 - lim / 100)
-            stop = entry * (1 - P["dip_stop_pct"] / 100)
+                if weak:                                 # old rule, weak breadth: deeper limit sized to the ATR
+                    lim = P["weak_limit_atr"] * x.atr_pct
+                else:
+                    lim = P["dip_limit_pct_red"] if regime == "RED" else P["dip_limit_pct"]
+                entry, skip = x.close * (1 - lim / 100), np.nan
+            stop = entry * (1 - P["dip_stop_pct"] / 100)   # re-set it 15% below your actual buy price
             risk = (entry - stop) / entry * 100
             qty = math.floor(P["capital"] * P["risk_per_trade"] / 100 / (entry - stop))
             qty = min(qty, math.floor(P["capital"] * P["max_position"] / 100 / entry))
             return pd.Series(dict(entry=entry, stop=stop, risk_pct=risk, pos_pct=qty * entry / P["capital"] * 100,
-                                  qty=qty, amount=qty * entry, t1=x.ema10, skip_above=np.nan, breakeven_at=np.nan,
+                                  qty=qty, amount=qty * entry, t1=x.ema10, skip_above=skip, breakeven_at=np.nan,
                                   trail=f"exit: close > {P['dip_exit_ema']} EMA", note=note))
         if x.setup in ("READY", "BREAKOUT"):
             # Qullamaggie: stop = entry-day low, never wider than 1 ADR; Kasliwal/Minervini: <= 7%
@@ -328,7 +337,11 @@ def run(data_dir, prev=None):
             if not b:
                 follow.append(dict(symbol=c["symbol"], result="no data today"))
                 continue
-            if c["setup"] == "DIP":                       # limit buy below the close
+            if c["setup"] == "DIP" and c.get("skip_above") is not None:   # buy at the open unless it gapped up
+                hit, stopped = None, b["low"] <= c["stop"]
+                res = (f"opened above {c['skip_above']:.2f}, not bought" if not b.get("open") or b["open"] > c["skip_above"]
+                       else f"bought at the open {b['open']:.2f}" + (", disaster stop also touched" if stopped else ""))
+            elif c["setup"] == "DIP":                     # old rule: limit buy below the close
                 hit, stopped = b["low"] <= c["entry"], b["low"] <= c["stop"]
                 res = ("FILLED, disaster stop also touched" if hit and stopped else
                        "FILLED" if hit else "limit not reached, not bought")
@@ -373,7 +386,10 @@ def to_markdown(o, status=None):
         for i, c in enumerate(o["best5"], 1):
             yoy = f"{c['profit_yoy_pct']:+.0f}% ({c.get('latest_quarter')})" if c.get("profit_yoy_pct") is not None else "n/a"
             pc = lambda k: f" ({c[k]:+.1f}%)" if c.get(k) is not None else ""
-            if c["setup"] == "DIP":
+            if c["setup"] == "DIP" and c.get("skip_above") is not None:
+                buy = f"9:15 open, up to {c['skip_above']:.2f}{pc('buy_max_pct')}"
+                sell = f"{c['t1']:.2f}{pc('sell_pct')}"
+            elif c["setup"] == "DIP":
                 buy, sell = f"{c['entry']:.2f}{pc('buy_pct')}", f"{c['t1']:.2f}{pc('sell_pct')}"
             else:
                 buy, sell = f"{c['entry']:.2f} or higher", f"{c['t1']:.2f}{pc('sell_pct')}"
@@ -382,10 +398,11 @@ def to_markdown(o, status=None):
                      f"{c['amount']:,.0f} | {yoy} | {c.get('next_results') or 'not announced'} |")
         if not o["best5"]:
             L.append("| - | no stock passed today | | | | | | | | | |")
-        L += ["", "Buy at = limit buy price for the next trading day (% vs price now); cancel it if it doesn't fill. "
-              "Sell at = the stock's 10-day average (% vs your buy price): once the stock CLOSES above it, sell at the "
-              "next morning's open; the level moves a little each day. Stop loss = sell if it falls here (% vs your buy "
-              "price; place it as a GTT, which stays active, not a day SL order). "
+        L += ["", "Buy at = buy at the next 9:15 open, but only if it opens at or below this price (% vs price now); "
+              "if it opens higher, skip the stock that day. "
+              "Sell at = the stock's 10-day average (% vs price now, the expected buy price): once the stock CLOSES above it, sell at the "
+              "next morning's open; the level moves a little each day. Stop loss = 15% below your actual buy price "
+              "(shown vs price now; place it as a GTT, which stays active, not a day SL order). "
               "Sell by = if still held, sell at that day's 9:15 open."]
         if o.get("rules_version"):
             L += [f"Rules version {o['rules_version']}."]
