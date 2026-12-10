@@ -2,9 +2,18 @@ name: daily-swing-scan
 
 on:
   schedule:
+    # GitHub often delays or drops scheduled runs (on 9 Dec 2026 the 6:47 PM and 9:37 PM runs never fired and
+    # the 6:07 AM one ran 3.5 h late), so retry often. A run exits at once when results are already up to date.
+    # Odd minutes on purpose: runs at the top of the hour are delayed the most.
     - cron: "17 13 * * 1-5"   # 6:47 PM IST, Mon-Fri (NSE files are usually online by ~6 PM)
+    - cron: "23 14 * * 1-5"   # 7:53 PM IST retry
+    - cron: "11 15 * * 1-5"   # 8:41 PM IST retry
     - cron: "7 16 * * 1-5"    # 9:37 PM IST retry
+    - cron: "43 17 * * 1-5"   # 11:13 PM IST retry
+    - cron: "29 21 * * 1-5"   # 2:59 AM IST next morning, retry
+    - cron: "19 23 * * 1-5"   # 4:49 AM IST next morning, retry
     - cron: "37 0 * * 2-6"    # 6:07 AM IST next morning, final retry (fails the job if data is still stale)
+    - cron: "47 1 * * 2-6"    # 7:17 AM IST, last chance before the 7:45 AM report (also fails the job if stale)
   workflow_dispatch:
     inputs:
       force:
@@ -39,7 +48,7 @@ jobs:
 
       - name: Fetch data and scan
         env:
-          FINAL_ATTEMPT: ${{ github.event.schedule == '37 0 * * 2-6' && '1' || '0' }}
+          FINAL_ATTEMPT: ${{ (github.event.schedule == '37 0 * * 2-6' || github.event.schedule == '47 1 * * 2-6') && '1' || '0' }}
           FORCE: ${{ inputs.force && '1' || '0' }}
           TRACKER_ONLY: ${{ inputs.tracker_only && '1' || '0' }}
           LOG: ${{ inputs.tracker_only && 'tracker_run.log' || 'results/last_run.log' }}
