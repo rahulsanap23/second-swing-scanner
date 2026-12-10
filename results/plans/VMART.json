@@ -1,0 +1,14 @@
+{
+ "symbol": "VMART",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-10",
+ "entry": 783.95,
+ "stop": 666.36,
+ "target": 790.35,
+ "risk_per_share": 117.59,
+ "risk_pct": 15.0,
+ "reward_risk": 0.05,
+ "max_hold_days": 5,
+ "stop_rule": "price:666.36",
+ "qty": 21
+}

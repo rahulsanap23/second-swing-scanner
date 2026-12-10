@@ -1,0 +1,14 @@
+{
+ "symbol": "MWL",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-10",
+ "entry": 40.8,
+ "stop": 34.68,
+ "target": 41.63,
+ "risk_per_share": 6.12,
+ "risk_pct": 15.0,
+ "reward_risk": 0.14,
+ "max_hold_days": 5,
+ "stop_rule": "price:34.68",
+ "qty": 408
+}

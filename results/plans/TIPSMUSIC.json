@@ -1,0 +1,14 @@
+{
+ "symbol": "TIPSMUSIC",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-10",
+ "entry": 772.4,
+ "stop": 656.54,
+ "target": 789.92,
+ "risk_per_share": 115.86,
+ "risk_pct": 15.0,
+ "reward_risk": 0.15,
+ "max_hold_days": 5,
+ "stop_rule": "price:656.54",
+ "qty": 21
+}
