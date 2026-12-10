@@ -1,0 +1,14 @@
+{
+ "symbol": "SAREGAMA",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-09",
+ "entry": 581.25,
+ "stop": 494.06,
+ "target": 605.99,
+ "risk_per_share": 87.19,
+ "risk_pct": 15.0,
+ "reward_risk": 0.28,
+ "max_hold_days": 5,
+ "stop_rule": "price:494.06",
+ "qty": 28
+}

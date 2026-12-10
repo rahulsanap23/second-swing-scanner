@@ -1,14 +1,14 @@
 {
  "symbol": "LODHA",
  "setup": "second-scanner dip",
- "asof": "2026-12-08",
- "entry": 1134.46,
- "stop": 964.29,
- "target": 1227.04,
- "risk_per_share": 170.17,
+ "asof": "2026-12-09",
+ "entry": 1187.5,
+ "stop": 1009.38,
+ "target": 1219.85,
+ "risk_per_share": 178.12,
  "risk_pct": 15.0,
- "reward_risk": 0.54,
+ "reward_risk": 0.18,
  "max_hold_days": 5,
- "stop_rule": "price:964.29",
+ "stop_rule": "price:1009.38",
  "qty": 14
 }
