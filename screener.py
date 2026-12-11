@@ -66,6 +66,16 @@ P = dict(
                                # results/history but are not tracked)
     holdings_since="2026-12-09",  # the "already held, don't re-pick" check ignores tracker trades from scans before
                                   # this date (older picks were never bought under the open rule)
+    # ---- MOMENTUM watchlist (11 Dec 2026): stocks in a steady uptrend on heavy volume. Shown as a separate,
+    # report-only list; it is NOT picked, sized or tracked (see README "Momentum watchlist" for its backtest).
+    mom_min_turnover_cr=5.0,  # 20-day median turnover >= Rs 5 cr, easy to exit
+    mom_near_high=0.95,    # close within 5% of the 52-week high
+    mom_rs_min=70,         # RS rating >= 70 and beat the Nifty 500 over 1 and 3 months
+    mom_vol_mult=1.5,      # today's volume >= 1.5x its 20-day average, on an up day
+    mom_updown_min=1.0,    # 20-day volume on up days > volume on down days
+    mom_block=7,           # staircase: last 3 blocks of 7 sessions each make a higher high AND a higher low
+    mom_max_r21=30.0,      # skip stocks already up more than 30% in a month (too stretched to chase)
+    mom_n=10,              # rows in the watchlist
     rules_version="2026-12-09",  # shown in the report and tracker (buy at the open; 27 Nov: breadth check, 15% stop,
                                  # skip stocks held)
 )
@@ -119,6 +129,76 @@ def index_state(d):
                 ema10=f(ema(c, 10).iloc[-1]), ema20=f(ema(c, 20).iloc[-1]),
                 pct_off_high=f((c.iloc[-1] / d.High.tail(252).max() - 1) * 100, 1),
                 ret_1m=f((c.iloc[-1] / c.iloc[-22] - 1) * 100, 1))
+
+
+def momentum_fields(c, h, l, v):
+    """Per-stock numbers for the MOMENTUM watchlist (same formulas as momentum_frame_panel)."""
+    b = P["mom_block"]
+    hb = [h.iloc[len(h) - (k + 1) * b: len(h) - k * b].max() for k in range(3)]   # newest block first
+    lb = [l.iloc[len(l) - (k + 1) * b: len(l) - k * b].min() for k in range(3)]
+    up = (c > c.shift()).tail(20)
+    dn = (c < c.shift()).tail(20)
+    vt = v.tail(20)
+    dv = float(vt[dn].sum())
+    return dict(sma20=float(c.tail(20).mean()),
+                vol_ratio20=float(v.iloc[-1] / v.iloc[-21:-1].mean()) if v.iloc[-21:-1].mean() > 0 else np.nan,
+                updown_vol=float(vt[up].sum() / dv) if dv > 0 else 9.99,
+                staircase=bool(hb[0] > hb[1] > hb[2] and lb[0] > lb[1] > lb[2]))
+
+
+def momentum_list(df, n500_close):
+    """Steady uptrend + heavy volume today. Report-only watchlist (not picked or tracked)."""
+    if df.empty:
+        return []
+    n = n500_close
+    nr21, nr63 = n.iloc[-1] / n.iloc[-22] - 1, n.iloc[-1] / n.iloc[-64] - 1
+    m = df[(df.close >= P["min_price"]) & (df.turnover_cr >= P["mom_min_turnover_cr"]) &
+           (df.circuit_frac < P["max_circuit_frac"]) &
+           (df.close > df.sma20) & (df.close > df.sma50) & (df.close > df.sma200) & (df.sma50 > df.sma200) &
+           (df.close >= P["mom_near_high"] * df.hi252) &
+           (df.rs_rating >= P["mom_rs_min"]) & (df.r21 > nr21) & (df.r63 > nr63) &
+           (df.vol_ratio20 >= P["mom_vol_mult"]) & df.up_today & (df.updown_vol > P["mom_updown_min"]) &
+           df.staircase & (df.r21 * 100 <= P["mom_max_r21"])].copy()
+    if m.empty:
+        return []
+    m["score"] = m.rs_rating + 10 * m.updown_vol.clip(upper=3)
+    m = m.sort_values("score", ascending=False).head(P["mom_n"])
+    m["off_high"] = (m.close / m.hi252 - 1) * 100
+    m["r21_pct"] = m.r21 * 100
+    m["r63_pct"] = m.r63 * 100
+    cols = ["symbol", "close", "rs_rating", "off_high", "r21_pct", "r63_pct", "vol_ratio20", "updown_vol",
+            "turnover_cr", "sma20", "ema10"]
+    return json.loads(m[cols].round(2).to_json(orient="records"))
+
+
+def momentum_frame_panel(C, H, L, V, EQ, n500):
+    """Same MOMENTUM rules on wide date x stock panels, for momentum_backtest.py."""
+    b = P["mom_block"]
+    sma20, sma50, sma200 = (C.rolling(k).mean() for k in (20, 50, 200))
+    hist = C.notna().cumsum() >= P["min_history"]
+    r = lambda k: C / C.shift(k) - 1
+    rs_raw = (0.4 * r(63) + 0.2 * r(126) + 0.2 * r(189) + 0.2 * r(251)).where(hist & EQ.fillna(False).astype(bool))
+    rs = (rs_raw.rank(axis=1, pct=True) * 99).round().clip(1, 99)
+    turnover = (C * V).rolling(20).median() / 1e7
+    cf_hit = ((C / C.shift() - 1).abs() >= 0.0495).astype(float).rolling(252, min_periods=200).mean()
+    hi252 = H.rolling(252, min_periods=200).max()
+    nr21 = n500 / n500.shift(21) - 1
+    nr63 = n500 / n500.shift(63) - 1
+    vol20 = V.shift().rolling(20).mean()
+    up = (C > C.shift()).astype(float)
+    dn = (C < C.shift()).astype(float)
+    dvol = (V * dn).rolling(20).sum()
+    ud = ((V * up).rolling(20).sum() / dvol.replace(0, np.nan)).fillna(9.99)
+    hb = [H.shift(k * b).rolling(b).max() for k in range(3)]
+    lb = [L.shift(k * b).rolling(b).min() for k in range(3)]
+    stair = (hb[0] > hb[1]) & (hb[1] > hb[2]) & (lb[0] > lb[1]) & (lb[1] > lb[2])
+    r21 = r(21)
+    uptrend = ((C >= P["min_price"]) & (turnover >= P["mom_min_turnover_cr"]) & (cf_hit < P["max_circuit_frac"]) &
+               (C > sma20) & (C > sma50) & (C > sma200) & (sma50 > sma200) & (C >= P["mom_near_high"] * hi252) &
+               (rs >= P["mom_rs_min"]) & EQ.fillna(False).astype(bool))
+    signal = (uptrend & r21.gt(nr21, axis=0) & r(63).gt(nr63, axis=0) & (V >= P["mom_vol_mult"] * vol20) &
+              (C > C.shift()) & (ud > P["mom_updown_min"]) & stair & (r21 * 100 <= P["mom_max_r21"]))
+    return dict(signal=signal, score=rs + 10 * ud.clip(upper=3), uptrend=uptrend, rs=rs)
 
 
 def run(data_dir, prev=None):
@@ -218,7 +298,8 @@ def run(data_dir, prev=None):
             touched20=bool((l.tail(3) <= e20.tail(3) * 1.01).any()),
             up_today=bool(C > c.iloc[-2]),
             low=l.iloc[-1], high=h.iloc[-1], low3=l.tail(3).min(),
-            gap15=bool(((d.Open / c.shift() - 1).abs().tail(90) >= 0.15).any())))  # Clenow 15% gap flag
+            gap15=bool(((d.Open / c.shift() - 1).abs().tail(90) >= 0.15).any()),  # Clenow 15% gap flag
+            **momentum_fields(c, h, l, v)))
     df = pd.DataFrame(rows)
     # RS rating: IBD-style weighted 3/6/9/12-month return, percentile across all listed equities
     df["rs_rating"] = (df.rs_raw.rank(pct=True) * 99).round().clip(1, 99).astype(int)
@@ -232,6 +313,8 @@ def run(data_dir, prev=None):
     breadth["net_new_highs_10d_avg"] = round(float((nh - nl).mean()), 1)
     weak = bool(breadth["pct_above_50dma"] < P["breadth_min"] or breadth["net_new_highs_10d_avg"] < 0)
     breadth["weak"] = weak
+
+    momentum = momentum_list(df, n500.Close)
 
     funnel = {"equities_with_1y_history": len(df)}
     u = df[(df.close >= P["min_price"]) & (df.turnover_cr >= P["min_turnover_cr"]) &
@@ -359,7 +442,7 @@ def run(data_dir, prev=None):
                 regime_reason=dict(n500_above_200sma=bool(conds[0]), n500_ema10_above_ema20=bool(conds[1])),
                 nifty500=s500, nifty50=s50, breadth=breadth, sectors_top=sectors[:6], sectors_bottom=sectors[-3:],
                 funnel=funnel, params=P, previous_asof=(prev or {}).get("asof"), yesterday=follow,
-                candidates=cands)
+                candidates=cands, momentum=momentum)
 
 
 def to_markdown(o, status=None):
@@ -413,6 +496,21 @@ def to_markdown(o, status=None):
         if o.get("reserve"):
             L += ["", "Reserve (next in line): " + ", ".join(f"{c['symbol']} ({c['setup']})" for c in o["reserve"])]
         L.append("")
+    if "momentum" in o:
+        L += ["## Momentum watchlist (going up on heavy volume; watch only, not a pick)", "",
+              "| # | Stock | Close | RS | % off 52w high | 1-month % | 3-month % | Volume vs 20d avg | Up/down volume | Turnover (Rs cr) | 20-day avg |",
+              "|---|---|---|---|---|---|---|---|---|---|---|"]
+        for i, c in enumerate(o["momentum"], 1):
+            L.append(f"| {i} | {c['symbol']} | {c['close']:.2f} | {c['rs_rating']} | {c['off_high']:.1f} | "
+                     f"{c['r21_pct']:+.1f} | {c['r63_pct']:+.1f} | {c['vol_ratio20']:.1f}x | {c['updown_vol']:.1f} | "
+                     f"{c['turnover_cr']:.1f} | {c['sma20']:.2f} |")
+        if not o["momentum"]:
+            L.append("| - | no stock passed today | | | | | | | | | |")
+        L += ["", "Rules: above the 20/50/200-day averages (50 above 200), within 5% of the 52-week high, RS 70+ and "
+              "beat the Nifty 500 over 1 and 3 months, up today on 1.5x+ its 20-day volume, more volume on up days "
+              "than down days, higher highs and higher lows over 3 weeks, not up more than 30% in a month, "
+              "turnover Rs 5 cr+. Not sized, not tracked: in the 2018-2026 backtest, buying these for a week did "
+              "worse than the DIP picks (README \"Momentum watchlist\").", ""]
     setups = [c for c in o["candidates"] if c["setup"] in ACTIONABLE + ("BASING",)]
     L += ["## Setups", "", "| Symbol | Setup | RS | Close | Entry | Stop | Risk % | Qty | Amount | Target 1 | Trail |",
           "|---|---|---|---|---|---|---|---|---|---|---|"]
