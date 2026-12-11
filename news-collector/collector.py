@@ -64,8 +64,10 @@ OUTLET_FEEDS = [
 # Words that mark a headline as relevant (outlet feeds carry everything).
 RELEVANT = re.compile(
     r"\b(buy|sell|target|stop[- ]?loss|upgrade|downgrade|initiat|overweight|underweight|outperform|"
-    r"accumulate|reduce|brokerage|picks?|stocks? to (buy|watch)|technical|breakout|promoter|insider|"
-    r"stake|pledge|bulk deal|block deal|rating)\b", re.I)
+    r"accumulate|reduce|brokerages?|picks?|stocks? to (buy|watch)|technical|breakout|promoters?|insiders?|"
+    r"stakes?|pledged?|bulk deals?|block deals?|ratings?)\b", re.I)
+
+USD = re.compile(r"(\$\s?\d|\bUS\$|\bNYSE\b|\bNasdaq\b|\bS&P 500\b|\bDow\b)", re.I)
 
 TAGS = [
     ("picks", r"\b(stocks? to (buy|watch)|picks?|buy calls?|trading ideas?|recommend\w*)\b"),
@@ -73,8 +75,8 @@ TAGS = [
     ("research", r"\b(initiat\w*|upgrade\w*|downgrade\w*|overweight|underweight|outperform|price target|target price|coverage|rating)\b"),
     ("upgrade", r"\b(upgrade\w*|initiat\w*|raises? target|hikes? target|ups target)\b"),
     ("negative", r"\b(downgrade\w*|cuts? target|sell rating|underweight|reduce rating)\b"),
-    ("insider_buy", r"\b(promoters? (buy|bought|acquire|increase|raise)\w*|insider buying|open[- ]market purchase|hikes? stake|ups stake)\b"),
-    ("insider_sell", r"\b(promoters? (sell|sold|offload|cut|trim)\w*|stake sale|offer for sale|ofs|pledge(d)? invo\w*|invokes? pledge)\b"),
+    ("insider_buy", r"\b(promoters?|director|insider)\b[^.;|]{0,60}?\b(buy|buys|bought|acquir\w*|purchas\w*|increas\w*|rais\w*|hikes?|ups)\b|\binsider buying\b|\bopen[- ]market purchase\b"),
+    ("insider_sell", r"\b(promoters?|director|insider)\b[^.;|]{0,60}?\b(sells?|sold|offload\w*|cuts?|trims?|pares?|dilut\w*|offers?)\b|\bstake sale\b|\boffer for sale\b|\bOFS\b|\bpledge\w*\b[^.;|]{0,20}invo\w*|\binvok\w* pledge"),
     ("deal", r"\b(bulk deal|block deal)\b"),
 ]
 TAGS = [(t, re.compile(p, re.I)) for t, p in TAGS]
@@ -126,9 +128,26 @@ def parse_date(s):
     return d.astimezone(IST)
 
 
+def parse_rss_loose(data):
+    """Regex fallback for feeds with broken XML (e.g. stray & or control characters)."""
+    text = data.decode("utf-8", "replace") if isinstance(data, bytes) else data
+    out = []
+    for block in re.findall(r"<item\b.*?</item>", text, re.S | re.I):
+        def tag(n):
+            m = re.search(r"<%s\b[^>]*>(.*?)</%s>" % (n, n), block, re.S | re.I)
+            v = m.group(1) if m else ""
+            return re.sub(r"^\s*<!\[CDATA\[(.*)\]\]>\s*$", r"\1", v, flags=re.S)
+        out.append((clean(tag("title")), clean(tag("link")), parse_date(clean(tag("pubDate"))),
+                    clean(tag("source")), clean(tag("description"))[:300]))
+    return out
+
+
 def parse_rss(data):
     """Return [(title, link, published_dt, outlet, summary)] from RSS 2.0 or Atom."""
-    root = ET.fromstring(data)
+    try:
+        root = ET.fromstring(data)
+    except ET.ParseError:
+        return parse_rss_loose(data)
     out = []
     for it in root.iter():
         tag = it.tag.split("}")[-1]
@@ -153,6 +172,8 @@ def collect_news(now, status):
     items, seen = [], {}
     def add(feed, group, title, link, pub, outlet, summary, days):
         if not title or pub is None or pub < now - timedelta(days=days) or pub > now + timedelta(hours=1):
+            return
+        if USD.search(title) or not (RELEVANT.search(title + " " + summary) or tags_for(title + " " + summary)):
             return
         outlet_from_title = ""
         m = re.match(r"^(.*) - ([^-]{2,60})$", title)
@@ -187,9 +208,9 @@ def collect_news(now, status):
             rows = parse_rss(fetch(url))
             kept = 0
             for title, link, pub, _src, summary in rows:
-                if RELEVANT.search(title + " " + summary):
-                    add(fid, group, title, link, pub, outlet, summary, 3)
-                    kept += 1
+                before = len(items)
+                add(fid, group, title, link, pub, outlet, summary, 3)
+                kept += len(items) > before
             status["feeds"][fid] = {"ok": True, "items": len(rows), "relevant": kept}
         except Exception as e:  # noqa: BLE001
             status["feeds"][fid] = {"ok": False, "error": str(e)[:200]}
