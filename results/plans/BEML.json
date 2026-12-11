@@ -1,0 +1,14 @@
+{
+ "symbol": "BEML",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-11",
+ "entry": 2354.0,
+ "stop": 2000.9,
+ "target": 2360.61,
+ "risk_per_share": 353.1,
+ "risk_pct": 15.0,
+ "reward_risk": 0.02,
+ "max_hold_days": 5,
+ "stop_rule": "price:2000.90",
+ "qty": 7
+}

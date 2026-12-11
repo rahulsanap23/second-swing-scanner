@@ -1,0 +1,14 @@
+{
+ "symbol": "EMCURE",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-11",
+ "entry": 2173.6,
+ "stop": 1847.56,
+ "target": 2226.68,
+ "risk_per_share": 326.04,
+ "risk_pct": 15.0,
+ "reward_risk": 0.16,
+ "max_hold_days": 5,
+ "stop_rule": "price:1847.56",
+ "qty": 7
+}

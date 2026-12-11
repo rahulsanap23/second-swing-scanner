@@ -1,0 +1,14 @@
+{
+ "symbol": "DBOL",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-11",
+ "entry": 156.52,
+ "stop": 133.04,
+ "target": 156.37,
+ "risk_per_share": 23.48,
+ "risk_pct": 15.0,
+ "reward_risk": -0.01,
+ "max_hold_days": 5,
+ "stop_rule": "price:133.04",
+ "qty": 106
+}

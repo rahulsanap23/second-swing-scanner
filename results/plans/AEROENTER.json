@@ -1,0 +1,14 @@
+{
+ "symbol": "AEROENTER",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-11",
+ "entry": 129.1,
+ "stop": 109.73,
+ "target": 129.71,
+ "risk_per_share": 19.37,
+ "risk_pct": 15.0,
+ "reward_risk": 0.03,
+ "max_hold_days": 5,
+ "stop_rule": "price:109.73",
+ "qty": 129
+}

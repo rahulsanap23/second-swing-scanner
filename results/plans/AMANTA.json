@@ -1,0 +1,14 @@
+{
+ "symbol": "AMANTA",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-11",
+ "entry": 199.31,
+ "stop": 169.41,
+ "target": 207.67,
+ "risk_per_share": 29.9,
+ "risk_pct": 15.0,
+ "reward_risk": 0.28,
+ "max_hold_days": 5,
+ "stop_rule": "price:169.41",
+ "qty": 83
+}

@@ -1,0 +1,14 @@
+{
+ "symbol": "SPORTKING",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-11",
+ "entry": 240.55,
+ "stop": 204.47,
+ "target": 247.25,
+ "risk_per_share": 36.08,
+ "risk_pct": 15.0,
+ "reward_risk": 0.19,
+ "max_hold_days": 5,
+ "stop_rule": "price:204.47",
+ "qty": 69
+}

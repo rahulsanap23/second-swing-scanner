@@ -1,0 +1,14 @@
+{
+ "symbol": "HONASA",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-11",
+ "entry": 526.35,
+ "stop": 447.4,
+ "target": 537.66,
+ "risk_per_share": 78.95,
+ "risk_pct": 15.0,
+ "reward_risk": 0.14,
+ "max_hold_days": 5,
+ "stop_rule": "price:447.40",
+ "qty": 31
+}
