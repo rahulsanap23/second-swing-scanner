@@ -1,0 +1,14 @@
+{
+ "symbol": "MCX",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-15",
+ "entry": 3963.0,
+ "stop": 3368.55,
+ "target": 4036.98,
+ "risk_per_share": 594.45,
+ "risk_pct": 15.0,
+ "reward_risk": 0.12,
+ "max_hold_days": 5,
+ "stop_rule": "price:3368.55",
+ "qty": 4
+}

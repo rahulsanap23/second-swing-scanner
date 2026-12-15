@@ -1,0 +1,14 @@
+{
+ "symbol": "CYIENTDLM",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-15",
+ "entry": 854.25,
+ "stop": 726.11,
+ "target": 859.66,
+ "risk_per_share": 128.14,
+ "risk_pct": 15.0,
+ "reward_risk": 0.04,
+ "max_hold_days": 5,
+ "stop_rule": "price:726.11",
+ "qty": 19
+}

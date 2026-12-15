@@ -1,0 +1,14 @@
+{
+ "symbol": "ANANDRATHI",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-15",
+ "entry": 2414.4,
+ "stop": 2052.24,
+ "target": 2429.47,
+ "risk_per_share": 362.16,
+ "risk_pct": 15.0,
+ "reward_risk": 0.04,
+ "max_hold_days": 5,
+ "stop_rule": "price:2052.24",
+ "qty": 6
+}

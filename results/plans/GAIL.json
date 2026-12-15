@@ -1,0 +1,14 @@
+{
+ "symbol": "GAIL",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-15",
+ "entry": 186.65,
+ "stop": 158.65,
+ "target": 195.2,
+ "risk_per_share": 28.0,
+ "risk_pct": 15.0,
+ "reward_risk": 0.31,
+ "max_hold_days": 5,
+ "stop_rule": "price:158.65",
+ "qty": 89
+}
