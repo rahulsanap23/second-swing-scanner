@@ -1,0 +1,14 @@
+{
+ "symbol": "STLNETWORK",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-14",
+ "entry": 44.02,
+ "stop": 37.42,
+ "target": 44.99,
+ "risk_per_share": 6.6,
+ "risk_pct": 14.99,
+ "reward_risk": 0.15,
+ "max_hold_days": 5,
+ "stop_rule": "price:37.42",
+ "qty": 378
+}

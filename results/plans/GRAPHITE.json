@@ -1,0 +1,14 @@
+{
+ "symbol": "GRAPHITE",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-14",
+ "entry": 796.2,
+ "stop": 676.77,
+ "target": 812.75,
+ "risk_per_share": 119.43,
+ "risk_pct": 15.0,
+ "reward_risk": 0.14,
+ "max_hold_days": 5,
+ "stop_rule": "price:676.77",
+ "qty": 20
+}

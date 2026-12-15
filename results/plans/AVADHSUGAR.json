@@ -1,0 +1,14 @@
+{
+ "symbol": "AVADHSUGAR",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-14",
+ "entry": 916.05,
+ "stop": 778.64,
+ "target": 933.2,
+ "risk_per_share": 137.41,
+ "risk_pct": 15.0,
+ "reward_risk": 0.12,
+ "max_hold_days": 5,
+ "stop_rule": "price:778.64",
+ "qty": 18
+}
