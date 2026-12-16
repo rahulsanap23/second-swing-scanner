@@ -1,0 +1,14 @@
+{
+ "symbol": "RPEL",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-16",
+ "entry": 1983.0,
+ "stop": 1685.55,
+ "target": 2064.53,
+ "risk_per_share": 297.45,
+ "risk_pct": 15.0,
+ "reward_risk": 0.27,
+ "max_hold_days": 5,
+ "stop_rule": "price:1685.55",
+ "qty": 8
+}

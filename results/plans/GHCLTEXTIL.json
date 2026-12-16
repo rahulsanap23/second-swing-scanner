@@ -1,0 +1,14 @@
+{
+ "symbol": "GHCLTEXTIL",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-16",
+ "entry": 144.76,
+ "stop": 123.05,
+ "target": 151.68,
+ "risk_per_share": 21.71,
+ "risk_pct": 15.0,
+ "reward_risk": 0.32,
+ "max_hold_days": 5,
+ "stop_rule": "price:123.05",
+ "qty": 115
+}

@@ -1,0 +1,14 @@
+{
+ "symbol": "ORCHPHARMA",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-16",
+ "entry": 1055.3,
+ "stop": 897.0,
+ "target": 1090.03,
+ "risk_per_share": 158.3,
+ "risk_pct": 15.0,
+ "reward_risk": 0.22,
+ "max_hold_days": 5,
+ "stop_rule": "price:897.00",
+ "qty": 15
+}

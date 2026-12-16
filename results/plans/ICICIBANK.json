@@ -1,0 +1,14 @@
+{
+ "symbol": "ICICIBANK",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-16",
+ "entry": 1633.3,
+ "stop": 1388.3,
+ "target": 1655.02,
+ "risk_per_share": 245.0,
+ "risk_pct": 15.0,
+ "reward_risk": 0.09,
+ "max_hold_days": 5,
+ "stop_rule": "price:1388.30",
+ "qty": 10
+}

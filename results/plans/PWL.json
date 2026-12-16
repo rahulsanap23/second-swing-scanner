@@ -1,0 +1,14 @@
+{
+ "symbol": "PWL",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-16",
+ "entry": 139.6,
+ "stop": 118.66,
+ "target": 142.04,
+ "risk_per_share": 20.94,
+ "risk_pct": 15.0,
+ "reward_risk": 0.12,
+ "max_hold_days": 5,
+ "stop_rule": "price:118.66",
+ "qty": 119
+}

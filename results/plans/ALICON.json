@@ -1,0 +1,14 @@
+{
+ "symbol": "ALICON",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-16",
+ "entry": 1003.8,
+ "stop": 853.23,
+ "target": 1020.32,
+ "risk_per_share": 150.57,
+ "risk_pct": 15.0,
+ "reward_risk": 0.11,
+ "max_hold_days": 5,
+ "stop_rule": "price:853.23",
+ "qty": 16
+}

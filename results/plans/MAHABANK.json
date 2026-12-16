@@ -1,0 +1,14 @@
+{
+ "symbol": "MAHABANK",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-16",
+ "entry": 94.85,
+ "stop": 80.62,
+ "target": 101.2,
+ "risk_per_share": 14.23,
+ "risk_pct": 15.0,
+ "reward_risk": 0.45,
+ "max_hold_days": 5,
+ "stop_rule": "price:80.62",
+ "qty": 175
+}
