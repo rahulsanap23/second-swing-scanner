@@ -1,0 +1,14 @@
+{
+ "symbol": "INDHOTEL",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-17",
+ "entry": 892.3,
+ "stop": 758.46,
+ "target": 906.61,
+ "risk_per_share": 133.84,
+ "risk_pct": 15.0,
+ "reward_risk": 0.11,
+ "max_hold_days": 5,
+ "stop_rule": "price:758.46",
+ "qty": 18
+}

@@ -1,0 +1,14 @@
+{
+ "symbol": "GLAXO",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-17",
+ "entry": 2817.6,
+ "stop": 2394.96,
+ "target": 2855.18,
+ "risk_per_share": 422.64,
+ "risk_pct": 15.0,
+ "reward_risk": 0.09,
+ "max_hold_days": 5,
+ "stop_rule": "price:2394.96",
+ "qty": 5
+}

@@ -1,0 +1,14 @@
+{
+ "symbol": "REGAAL",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-17",
+ "entry": 96.85,
+ "stop": 82.32,
+ "target": 100.35,
+ "risk_per_share": 14.53,
+ "risk_pct": 15.0,
+ "reward_risk": 0.24,
+ "max_hold_days": 5,
+ "stop_rule": "price:82.32",
+ "qty": 172
+}

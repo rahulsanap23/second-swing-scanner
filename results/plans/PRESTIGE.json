@@ -1,0 +1,14 @@
+{
+ "symbol": "PRESTIGE",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-17",
+ "entry": 1698.9,
+ "stop": 1444.06,
+ "target": 1750.11,
+ "risk_per_share": 254.84,
+ "risk_pct": 15.0,
+ "reward_risk": 0.2,
+ "max_hold_days": 5,
+ "stop_rule": "price:1444.06",
+ "qty": 9
+}

@@ -1,0 +1,14 @@
+{
+ "symbol": "ABCAPITAL",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-17",
+ "entry": 406.7,
+ "stop": 345.7,
+ "target": 411.57,
+ "risk_per_share": 61.0,
+ "risk_pct": 15.0,
+ "reward_risk": 0.08,
+ "max_hold_days": 5,
+ "stop_rule": "price:345.70",
+ "qty": 40
+}

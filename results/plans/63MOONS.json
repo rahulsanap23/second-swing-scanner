@@ -1,0 +1,14 @@
+{
+ "symbol": "63MOONS",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-17",
+ "entry": 906.9,
+ "stop": 770.86,
+ "target": 925.18,
+ "risk_per_share": 136.04,
+ "risk_pct": 15.0,
+ "reward_risk": 0.13,
+ "max_hold_days": 5,
+ "stop_rule": "price:770.86",
+ "qty": 18
+}

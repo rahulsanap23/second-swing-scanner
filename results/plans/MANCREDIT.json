@@ -1,0 +1,14 @@
+{
+ "symbol": "MANCREDIT",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-17",
+ "entry": 280.45,
+ "stop": 238.38,
+ "target": 289.09,
+ "risk_per_share": 42.07,
+ "risk_pct": 15.0,
+ "reward_risk": 0.21,
+ "max_hold_days": 5,
+ "stop_rule": "price:238.38",
+ "qty": 59
+}

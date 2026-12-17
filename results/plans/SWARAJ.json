@@ -1,0 +1,14 @@
+{
+ "symbol": "SWARAJ",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-17",
+ "entry": 423.85,
+ "stop": 360.27,
+ "target": 426.05,
+ "risk_per_share": 63.58,
+ "risk_pct": 15.0,
+ "reward_risk": 0.03,
+ "max_hold_days": 5,
+ "stop_rule": "price:360.27",
+ "qty": 39
+}
