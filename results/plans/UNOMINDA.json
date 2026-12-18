@@ -1,0 +1,14 @@
+{
+ "symbol": "UNOMINDA",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-18",
+ "entry": 1377.0,
+ "stop": 1170.45,
+ "target": 1413.82,
+ "risk_per_share": 206.55,
+ "risk_pct": 15.0,
+ "reward_risk": 0.18,
+ "max_hold_days": 5,
+ "stop_rule": "price:1170.45",
+ "qty": 12
+}

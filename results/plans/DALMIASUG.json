@@ -1,0 +1,14 @@
+{
+ "symbol": "DALMIASUG",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-18",
+ "entry": 521.2,
+ "stop": 443.02,
+ "target": 529.82,
+ "risk_per_share": 78.18,
+ "risk_pct": 15.0,
+ "reward_risk": 0.11,
+ "max_hold_days": 5,
+ "stop_rule": "price:443.02",
+ "qty": 31
+}

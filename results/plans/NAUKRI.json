@@ -1,0 +1,14 @@
+{
+ "symbol": "NAUKRI",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-18",
+ "entry": 1240.4,
+ "stop": 1054.34,
+ "target": 1255.23,
+ "risk_per_share": 186.06,
+ "risk_pct": 15.0,
+ "reward_risk": 0.08,
+ "max_hold_days": 5,
+ "stop_rule": "price:1054.34",
+ "qty": 13
+}

@@ -1,0 +1,14 @@
+{
+ "symbol": "THOMASCOOK",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-18",
+ "entry": 128.5,
+ "stop": 109.22,
+ "target": 133.1,
+ "risk_per_share": 19.28,
+ "risk_pct": 15.0,
+ "reward_risk": 0.24,
+ "max_hold_days": 5,
+ "stop_rule": "price:109.22",
+ "qty": 129
+}

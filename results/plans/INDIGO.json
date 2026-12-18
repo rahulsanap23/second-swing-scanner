@@ -1,0 +1,14 @@
+{
+ "symbol": "INDIGO",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-18",
+ "entry": 5582.0,
+ "stop": 4744.7,
+ "target": 5685.5,
+ "risk_per_share": 837.3,
+ "risk_pct": 15.0,
+ "reward_risk": 0.12,
+ "max_hold_days": 5,
+ "stop_rule": "price:4744.70",
+ "qty": 2
+}

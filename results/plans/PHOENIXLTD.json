@@ -1,0 +1,14 @@
+{
+ "symbol": "PHOENIXLTD",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-18",
+ "entry": 2201.4,
+ "stop": 1871.19,
+ "target": 2269.6,
+ "risk_per_share": 330.21,
+ "risk_pct": 15.0,
+ "reward_risk": 0.21,
+ "max_hold_days": 5,
+ "stop_rule": "price:1871.19",
+ "qty": 7
+}

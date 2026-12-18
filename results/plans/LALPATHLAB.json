@@ -1,0 +1,14 @@
+{
+ "symbol": "LALPATHLAB",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-18",
+ "entry": 1985.9,
+ "stop": 1688.02,
+ "target": 2009.25,
+ "risk_per_share": 297.88,
+ "risk_pct": 15.0,
+ "reward_risk": 0.08,
+ "max_hold_days": 5,
+ "stop_rule": "price:1688.02",
+ "qty": 8
+}

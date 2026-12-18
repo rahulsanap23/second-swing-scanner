@@ -1,0 +1,14 @@
+{
+ "symbol": "SHARDAMOTR",
+ "setup": "second-scanner dip",
+ "asof": "2026-12-18",
+ "entry": 1113.6,
+ "stop": 946.56,
+ "target": 1128.77,
+ "risk_per_share": 167.04,
+ "risk_pct": 15.0,
+ "reward_risk": 0.09,
+ "max_hold_days": 5,
+ "stop_rule": "price:946.56",
+ "qty": 14
+}
